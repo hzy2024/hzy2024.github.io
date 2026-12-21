@@ -1,0 +1,1247 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>广义线性模型 | Eason's page</title><meta name="author" content="Eason"><meta name="copyright" content="Eason"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="本文是本人期末复习对广义线性模型课程回顾所写，将广义线性模型的基本内容都涵盖了，参考书目为 Dobson, Annette J. Dobson, Adrian Barnett. An Introduction to Generalized Linear Models, Third Edition, McGraw-Hill, 2008.   广义线性模型的引入 统计学的课程中，我们首先接触到的是应用">
+<meta property="og:type" content="article">
+<meta property="og:title" content="广义线性模型">
+<meta property="og:url" content="http://hzy2024.github.io/2026/12/16/%E5%B9%BF%E4%B9%89%E7%BA%BF%E6%80%A7%E6%A8%A1%E5%9E%8B/index.html">
+<meta property="og:site_name" content="Eason&#39;s page">
+<meta property="og:description" content="本文是本人期末复习对广义线性模型课程回顾所写，将广义线性模型的基本内容都涵盖了，参考书目为 Dobson, Annette J. Dobson, Adrian Barnett. An Introduction to Generalized Linear Models, Third Edition, McGraw-Hill, 2008.   广义线性模型的引入 统计学的课程中，我们首先接触到的是应用">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="http://hzy2024.github.io/img/avatar.jpg">
+<meta property="article:published_time" content="2026-12-16T13:35:38.000Z">
+<meta property="article:modified_time" content="2026-12-21T10:04:36.718Z">
+<meta property="article:author" content="Eason">
+<meta property="article:tag" content="假设检验">
+<meta property="article:tag" content="广义线性模型">
+<meta property="article:tag" content="数理统计">
+<meta property="article:tag" content="逻辑回归">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="http://hzy2024.github.io/img/avatar.jpg"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "广义线性模型",
+  "url": "http://hzy2024.github.io/2026/12/16/%E5%B9%BF%E4%B9%89%E7%BA%BF%E6%80%A7%E6%A8%A1%E5%9E%8B/",
+  "image": "http://hzy2024.github.io/img/avatar.jpg",
+  "datePublished": "2026-12-16T13:35:38.000Z",
+  "dateModified": "2026-12-21T10:04:36.718Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "Eason",
+      "url": "http://hzy2024.github.io"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/img/favicon.png"><link rel="canonical" href="http://hzy2024.github.io/2026/12/16/%E5%B9%BF%E4%B9%89%E7%BA%BF%E6%80%A7%E6%A8%A1%E5%9E%8B/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=5.7.0"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/css/all.min.css"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        const data = { value }
+
+        if (ttl != null) {
+          data.expiry = Date.now() + ttl * 86400000
+        }
+
+        localStorage.setItem(key, JSON.stringify(data))
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return
+
+        try {
+          const data = JSON.parse(itemStr)
+
+          if (data.expiry && Date.now() > data.expiry) {
+            localStorage.removeItem(key)
+            return
+          }
+
+          return data.value
+        } catch {
+          localStorage.removeItem(key)
+        }
+      }
+    }
+
+    const scriptCache = new Map()
+    const cssCache = new Map()
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => {
+        if (scriptCache.has(url)) {
+          return scriptCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const script = document.createElement('script')
+
+          script.src = url
+          script.async = true
+
+          for (const key in attr) {
+            script.setAttribute(key, attr[key])
+          }
+
+          script.onload = resolve
+          script.onerror = reject
+
+          document.head.appendChild(script)
+        })
+
+        scriptCache.set(url, promise)
+
+        return promise
+      },
+      getCSS: (url, id) => {
+        if (cssCache.has(url)) {
+          return cssCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const link = document.createElement('link')
+
+          link.rel = 'stylesheet'
+          link.href = url
+
+          if (id) {
+            link.id = id
+          }
+
+          link.onload = resolve
+          link.onerror = reject
+
+          document.head.appendChild(link)
+        })
+
+        cssCache.set(url, promise)
+
+        return promise
+      },
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!false && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const metaThemeColor = document.querySelector('meta[name="theme-color"]')
+      const activateDarkMode = () => {
+        document.documentElement.dataset.theme = 'dark'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#0d0d0d')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.dataset.theme = 'light'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#ffffff')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: undefined,
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'null',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.0/dist/infinitegrid.min.js',
+    buttonText: '加载更多'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: '广义线性模型',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><link rel="stylesheet" href="/css/custom.css"><meta name="generator" content="Hexo 8.1.2"></head><body><div class="bg-animation" id="web_bg" style="background-image: url(/img/background.GIF);"></div><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/img/avatar.jpg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">24</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">48</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">7</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="not-top-img" id="page-header"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">Eason's page</span></a><a class="nav-page-title" href="/"><span class="site-name">广义线性模型</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav></header><main class="layout" id="content-inner"><div id="post"><div id="post-info"><h1 class="post-title">广义线性模型</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2026-12-16T13:35:38.000Z" title="发表于 2026-12-16 21:35:38">2026-12-16</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-12-21T10:04:36.718Z" title="更新于 2026-12-21 18:04:36">2026-12-21</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/">学习笔记</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">浏览量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div><article class="container post-content" id="article-container"><div class="note default no-icon flat"><p>本文是本人期末复习对广义线性模型课程回顾所写，将广义线性模型的基本内容都涵盖了，参考书目为 <em>Dobson, Annette J. Dobson, Adrian Barnett. An Introduction to Generalized Linear Models, Third Edition, McGraw-Hill, 2008</em>.</p>
+</div>
+<h2 id="广义线性模型的引入"><a class="markdownIt-Anchor" href="#广义线性模型的引入"></a> 广义线性模型的引入</h2>
+<p>统计学的课程中，我们首先接触到的是应用极为广泛的线性模型. 其一般形式为</p>
+<p class='katex-block katex-error' title='ParseError: KaTeX parse error: No such environment: equation* at position 7: \begin{̲e̲q̲u̲a̲t̲i̲o̲n̲*̲}̲
+    \boldsymbo…'>\begin{equation*}
+    \boldsymbol{y}=\boldsymbol{X\beta}+\boldsymbol{\varepsilon},
+\end{equation*}
+</p>
+<p>其中 $ \boldsymbol{\varepsilon}$ 是各分量相互独立且服从正态分布 $ N(0,\sigma^2)$ 的误差项，$ \boldsymbol{X}$ 是设计矩阵， $ \boldsymbol{y}$ 是观测值，并且一般假设 $ \boldsymbol{X}\in\mathbb{R}^{n\times p},\boldsymbol{y}\in\mathbb{R}^{n},\boldsymbol{\beta}\in\mathbb{R}^{p+1}$. 上面的表达是矩阵的形式，我们当然也可以写成对应的针对每条数据的向量形式，进一步由于有误差项的正态性假定，因此我们可以写成期望形式</p>
+<p class='katex-block katex-error' title='ParseError: KaTeX parse error: No such environment: equation* at position 7: \begin{̲e̲q̲u̲a̲t̲i̲o̲n̲*̲}̲
+    \mathbb{E}…'>\begin{equation*}
+    \mathbb{E}[Y_i]=\mu_i=\boldsymbol{x}_i&#039;\boldsymbol{\beta},\quad Y_i\sim N(\mu_i,\sigma^2).
+\end{equation*}
+</p>
+<p>对于不同的观测对象（解释变量） $ \boldsymbol{x}_i$，由于真实响应变量 $ Y_i$ 是一个随机变量，<strong>因此其可以有多个实现（或者就称为观测值） $ y_{ij}$</strong> 在多组别类型的数据中这种情况很常见. 由线性模型衍生出了各种各样的数据建模分析手段如多元线性回归、方差分析等等. <strong>有关线性回归的内容，在本文后续不再会提及.</strong><br />
+<strong>但是，很多时候我们往往不能仅依赖线性关系去建立模型，否则可能会导致解释和真实原因产生严重偏差.</strong> 在响应变量（或误差）不再服从正态分布甚至于服从的是离散型分布而非连续型分布时，或者真实的响应变量和解释变量的联系是非线性时，普通的线性模型就会失效. 不过对于非正态情形，有相当多的分布具有和正态一样良好的性质，这些分布被统称为<strong>指数族分布（exponential family of distributions）</strong>. 而凸优化等数值方法的发展让我们可以建立非线性联系下参数 $ \boldsymbol{\beta}$ 的估计理论. 我们不再假定 $ \mathbb{E}[Y_i]=\mu_i$，而是假设存在一个函数 $ g$ 使得</p>
+<p class='katex-block katex-error' title='ParseError: KaTeX parse error: No such environment: equation* at position 7: \begin{̲e̲q̲u̲a̲t̲i̲o̲n̲*̲}̲
+    g(\mu_i)=\…'>\begin{equation*}
+    g(\mu_i)=\boldsymbol{x}_i&#039;\boldsymbol{\beta}.
+\end{equation*}
+</p>
+<p>也就是说均值经过某种变换具有线性形式. 这个函数就被称为<strong>连接函数（link function）</strong>. 有了指数族和连接函数这两个东西，我们就可以定义广义线性模型了.</p>
+<h3 id="指数族"><a class="markdownIt-Anchor" href="#指数族"></a> 指数族</h3>
+<p>首先我们需要对指数族做深入了解.</p>
+<div class="note info no-icon flat"><p>设一个随机变量 $ Y$ 的分布依赖于单个参数 $ \theta$，如果其分布的概率密度（概率质量）函数能够写为</p>
+<p class='katex-block katex-error' title='ParseError: KaTeX parse error: No such environment: equation* at position 7: \begin{̲e̲q̲u̲a̲t̲i̲o̲n̲*̲}̲
+    f(y;\theta…'>\begin{equation*}
+    f(y;\theta)=\exp[a(y)b(\theta)+c(\theta)+d(y)]
+\end{equation*}
+</p>
+<p>的形式，那么就称该分布属于<strong>指数族（exponentiall family）</strong>. 特别地；如果 $ a(y)=y$，那么该分布就被称为<strong>典则形式（canonical form）</strong>， $ b(\theta)$ 有时被称为这个分布的<strong>自然参数（natural parameter）</strong>. 如果除了我们感兴趣的参数 $ \theta$ 以外，还有一些参与构成 $ a,b,c,d$ 四个函数可能的参数，那么就称这些参数为<strong>冗余参数（nuisance parameter）</strong>.</p>
+</div>
+<p>相当多的分布都属于指数族. 正态分布、泊松分布、二项分布等等都属于指数族. 这三个分布都具有典则形式. <strong>事实上，指数族的参数完全可以是多维的，但我们考虑问题的形式比较简洁，因此我们这里不考虑参数是多维的情况.</strong><br />
+对于随机变量 $ a(Y)$，我们可以通过概率密度的积分经过一些推导得到其期望和方差. 对于离散型随机变量，由于只要将积分改成求和结果完全一致，因此我们只考虑连续型随机变量. 我们有如下定理：</p>
+<div class="note primary no-icon flat"><p class='katex-block katex-error' title='ParseError: KaTeX parse error: No such environment: equation* at position 7: \begin{̲e̲q̲u̲a̲t̲i̲o̲n̲*̲}̲
+    \mathbb{E}…'>\begin{equation*}
+    \mathbb{E}[a(Y)]=-\frac{c&#039;(\theta)}{b&#039;(\theta)},\text{Var}(a(Y))=\frac{b&#039;&#039;(\theta)c&#039;(\theta)-c&#039;&#039;(\theta)b&#039;(\theta)}{[b&#039;(\theta)]^3}.
+\end{equation*}
+</p>
+</div>
+<p><strong>证明</strong> 我们通过对概率密度函数中的参数求导，以及积分为 $ 1$ 可以立马得到</p>
+<p class='katex-block katex-error' title='ParseError: KaTeX parse error: No such environment: equation* at position 7: \begin{̲e̲q̲u̲a̲t̲i̲o̲n̲*̲}̲
+    \frac{\par…'>\begin{equation*}
+    \frac{\partial}{\partial\theta}\int f(y;\theta)\mathrm{d}y=\int\frac{\partial}{\partial\theta}f(y;\theta)\mathrm{d}y=\int\frac{\partial^2}{\partial\theta^2}f(y;\theta)\mathrm{d}y=0.
+\end{equation*}
+</p>
+<p>这里我们假定积分和求导可以换序（事实上由于这个含参积分关于 $ \theta$ 是一致收敛的，因此可以保证换序的合法性）而我们又假定分布属于指数族，因此我们首先有</p>
+<p class='katex-block katex-error' title='ParseError: KaTeX parse error: No such environment: equation* at position 7: \begin{̲e̲q̲u̲a̲t̲i̲o̲n̲*̲}̲
+    \int\frac{…'>\begin{equation*}
+    \int\frac{\partial}{\partial\theta}f(y;\theta)\mathrm{d}y=\int[a(y)b&#039;(\theta)+c&#039;(\theta)]f(y,\theta)\mathrm{d}y=\mathbb{E}[a(Y)]b&#039;(\theta)+c&#039;(\theta)=0.
+\end{equation*}
+</p>
+<p>移项就得到期望. 接下来我们求二阶导.</p>
+<p class='katex-block katex-error' title='ParseError: KaTeX parse error: No such environment: align* at position 7: \begin{̲a̲l̲i̲g̲n̲*̲}̲
+    \int\frac{…'>\begin{align*}
+    \int\frac{\partial^2 f(y;\theta)}{\partial\theta^2}\mathrm{d}y&amp;=\int\lbrace[a(y)b&#039;&#039;(\theta)+c&#039;&#039;(\theta)]f(y;\theta)+[a(y)b&#039;(\theta)+c&#039;(\theta)]^2f(y;\theta)\rbrace\mathrm{d}y\\
+    &amp;=\mathbb{E}[a(Y)]b&#039;&#039;(\theta)+c&#039;&#039;(\theta)+\int [b&#039;(\theta)]^2\cdot[a(y)-\mathbb{E}[a(Y)]]^2f(y;\theta)\mathrm{d}y\\
+    &amp;=\mathbb{E}[a(Y)]b&#039;&#039;(\theta)+c&#039;&#039;(\theta)+[b&#039;(\theta)]^2\text{Var}(a(Y))=0.
+\end{align*}
+</p>
+<p>这里重复利用了求一阶导得到的结果以及求出来的期望的结果. 把具体形式代入化简就马上得到方差.<br />
+上面的结果和对数似然函数有密切联系. 我们直接令</p>
+<p class='katex-block katex-error' title='ParseError: KaTeX parse error: No such environment: equation* at position 7: \begin{̲e̲q̲u̲a̲t̲i̲o̲n̲*̲}̲
+    \ell(\thet…'>\begin{equation*}
+    \ell(\theta;y)=a(y)b(\theta)+c(\theta)+c(y)
+\end{equation*}
+</p>
+<p>直接让 $ Y$ 作为随机变量，我们可以定义<strong>得分统计量（scoring statistic）</strong></p>
+<p class='katex-block katex-error' title='ParseError: KaTeX parse error: No such environment: equation* at position 7: \begin{̲e̲q̲u̲a̲t̲i̲o̲n̲*̲}̲
+    U=U(\theta…'>\begin{equation*}
+    U=U(\theta;Y)=\frac{\mathrm{d}\ell}{\mathrm{d}\theta}=a(Y)b&#039;(\theta)+c&#039;(\theta).
+\end{equation*}
+</p>
+<p>根据我们已经推导过的结论可以知道，得分统计量的期望和方差分别是</p>
+<p class='katex-block katex-error' title='ParseError: KaTeX parse error: No such environment: equation* at position 7: \begin{̲e̲q̲u̲a̲t̲i̲o̲n̲*̲}̲
+    \mathbb{E}…'>\begin{equation*}
+    \mathbb{E}[U]=0,\quad\mathfrak{I}=\text{Var}(U)=\frac{b&#039;&#039;(\theta)c&#039;(\theta)-c&#039;&#039;(\theta)b&#039;(\theta)}{b&#039;(\theta)}.
+\end{equation*}
+</p>
+<p>其中方差又被称作 <strong>Fisher 信息量</strong>. 事实上观察具体形式，我们还有得分统计量的重要性质</p>
+<p class='katex-block katex-error' title='ParseError: KaTeX parse error: No such environment: equation* at position 7: \begin{̲e̲q̲u̲a̲t̲i̲o̲n̲*̲}̲
+    \text{Var}…'>\begin{equation*}
+    \text{Var}(U)=\mathbb{E}[U^2]=-\mathbb{E}[U&#039;],
+\end{equation*}
+</p>
+<p>这里 $ U'$ 表示得分统计量对参数 $ \theta$ 求导. 这个等式的验证只需要一些简单的计算，这里不再赘述.<br />
+末尾我们给出几个典则形式的指数族分布，因而 $ a(y)=y$，表中不再写出. 这些分布可以直接用于广义线性模型的建模.</p>
+<div style="overflow-x: auto; white-space: nowrap; -webkit-overflow-scrolling: touch;">
+<table>
+<thead>
+<tr>
+<th style="text-align:left">分布</th>
+<th style="text-align:left">参数（关注 / 已知冗余参数）</th>
+<th style="text-align:left">自然参数 $ b(\theta)$</th>
+<th style="text-align:left">$ c(\theta)$</th>
+<th style="text-align:left">$ d(y)$</th>
+<th style="text-align:left">期望 $ \text{E}(Y)$</th>
+<th style="text-align:left">方差 $ \text{Var}(Y)$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>正态分布</strong><br>$ N(\mu, \sigma^2)$</td>
+<td style="text-align:left">关注： $ \mu$<br>已知： $ \sigma^2$</td>
+<td style="text-align:left">$ \dfrac{\mu}{\sigma^2}$</td>
+<td style="text-align:left">$ -\dfrac{\mu^2}{2\sigma^2} - \dfrac{1}{2}\log(2\pi\sigma^2)$</td>
+<td style="text-align:left">$ -\dfrac{y^2}{2\sigma^2}$</td>
+<td style="text-align:left">$ \mu$</td>
+<td style="text-align:left">$ \sigma^2$</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>泊松分布</strong><br>$ \text{Poisson}(\theta)$</td>
+<td style="text-align:left">关注： $ \theta$</td>
+<td style="text-align:left">$ \log\theta$</td>
+<td style="text-align:left">$ -\theta$</td>
+<td style="text-align:left">$ -\log(y!)$</td>
+<td style="text-align:left">$ \theta$</td>
+<td style="text-align:left">$ \theta$</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>二项分布</strong><br>$ b(n, \pi)$</td>
+<td style="text-align:left">关注： $ \pi$<br>已知： $ n$</td>
+<td style="text-align:left">$ \log\left(\dfrac{\pi}{1-\pi}\right)$</td>
+<td style="text-align:left">$ n\log(1-\pi)$</td>
+<td style="text-align:left">$ \log\dbinom{n}{y}$</td>
+<td style="text-align:left">$ n\pi$</td>
+<td style="text-align:left">$ n\pi(1-\pi)$</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>伯努利分布</strong><br>$ \text{Bernoulli}(\pi)$</td>
+<td style="text-align:left">关注： $ \pi$（ $ n=1$ 特例）</td>
+<td style="text-align:left">$ \log\left(\dfrac{\pi}{1-\pi}\right)$</td>
+<td style="text-align:left">$ \log(1-\pi)$</td>
+<td style="text-align:left">$ 0$</td>
+<td style="text-align:left">$ \pi$</td>
+<td style="text-align:left">$ \pi(1-\pi)$</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>伽马分布</strong><br>$ \text{Gamma}(\alpha, \beta)$</td>
+<td style="text-align:left">关注： $ \beta$（尺度/率）<br>已知： $ \alpha$（形状）</td>
+<td style="text-align:left">$ -\beta$</td>
+<td style="text-align:left">$ \alpha\log\beta - \log\Gamma(\alpha)$</td>
+<td style="text-align:left">$ (\alpha-1)\log y$</td>
+<td style="text-align:left">$ \dfrac{\alpha}{\beta}$</td>
+<td style="text-align:left">$ \dfrac{\alpha}{\beta^2}$</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>指数分布</strong><br>$ \text{Exp}(\theta)$</td>
+<td style="text-align:left">关注： $ \theta$（ $ \alpha=1$ 特例）</td>
+<td style="text-align:left">$ -\theta$</td>
+<td style="text-align:left">$ \log\theta$</td>
+<td style="text-align:left">$ 0$</td>
+<td style="text-align:left">$ \dfrac{1}{\theta}$</td>
+<td style="text-align:left">$ \dfrac{1}{\theta^2}$</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>负二项分布</strong><br>$ \text{NBin}(r, \theta)$</td>
+<td style="text-align:left">关注： $ \theta$<br>已知： $ r$</td>
+<td style="text-align:left">$ \log(1-\theta)$</td>
+<td style="text-align:left">$ r\log\theta$</td>
+<td style="text-align:left">$ \log\dbinom{y+r-1}{r-1}$</td>
+<td style="text-align:left">$ \dfrac{r(1-\theta)}{\theta}$</td>
+<td style="text-align:left">$ \dfrac{r(1-\theta)}{\theta^2}$</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="广义线性模型glm"><a class="markdownIt-Anchor" href="#广义线性模型glm"></a> 广义线性模型（GLM）</h3>
+<p>现在我们就可以来定义<strong>广义线性模型（generalized linear models, GLM）</strong> 了. 首先广义线性模型中的响应变量需要满足两个条件（假设有 $ N$ 条观测）：</p>
+<ol>
+<li>响应变量 $ Y_1,\cdots,Y_N$ 相互独立，并且 <strong>$ Y_i$ 的分布必须具有典则形式，且 $ Y_i$ 的分布仅依赖于单个参数 $ \theta_i$.</strong> 也就是说概率密度函数/概率质量函数具有形式</li>
+</ol>
+<p class='katex-block katex-error' title='ParseError: KaTeX parse error: No such environment: equation* at position 7: \begin{̲e̲q̲u̲a̲t̲i̲o̲n̲*̲}̲
+    f(y_i;\the…'>\begin{equation*}
+    f(y_i;\theta_i)=\exp[y_ib_i(\theta_i)+c_i(\theta_i)+d_i(y_i)].
+\end{equation*}
+</p>
+<ol start="2">
+<li>所有 $ Y_i$ 必须属于相同形式的分布（就是说必须同为正态分布、二项分布，诸如此类），这就导致 $ b,c,d$ 的下标可以去掉，映射法则是唯一确定的. 从而很容易可以写出联合密度函数为</li>
+</ol>
+<p class='katex-block katex-error' title='ParseError: KaTeX parse error: No such environment: equation* at position 7: \begin{̲e̲q̲u̲a̲t̲i̲o̲n̲*̲}̲
+    f(y_1,\cdo…'>\begin{equation*}
+    f(y_1,\cdots,y_N;\theta_1,\cdots,\theta_N)=\exp\left[\sum_{i=1}^Ny_ib(\theta_i)+\sum_{i=1}^Nc(\theta_i)+\sum_{i=1}^Nd(y_i)\right].
+\end{equation*}
+</p>
+<p>但我们并不直接对 $ \theta_i$ 感兴趣，因为这样看总的参数量实在太大了. 我们实际感兴趣的应该是一组更小的参数 $ \boldsymbol{\beta}=(\beta_1,\cdots,\beta_p)'(p&lt;N)$，由于分布具有典则形式，因此我们有</p>
+<p class='katex-block katex-error' title='ParseError: KaTeX parse error: No such environment: equation* at position 7: \begin{̲e̲q̲u̲a̲t̲i̲o̲n̲*̲}̲
+    \mathbb{E}…'>\begin{equation*}
+    \mathbb{E}[Y_i]=-\frac{c&#039;(\theta_i)}{b&#039;(\theta_i)}=\mu_i(\theta_i).
+\end{equation*}
+</p>
+<p>也就是说 $ \mu_i$ 可以看作 $ \theta_i$ 的函数. 我们的一般假定是，<strong>存在一个单调可微的函数 $ g$，使得</strong></p>
+<p class='katex-block katex-error' title='ParseError: KaTeX parse error: No such environment: equation* at position 7: \begin{̲e̲q̲u̲a̲t̲i̲o̲n̲*̲}̲
+    g(\mu_i)=\…'>\begin{equation*}
+    g(\mu_i)=\boldsymbol{x}_i&#039;\boldsymbol{\beta}.
+\end{equation*}
+</p>
+<p>这里 $ g$ 就被称为<strong>连接函数（link function）</strong>， $ \boldsymbol{x}_i\in\mathbb{R}^p$ 是解释变量.<br />
+综上，一个广义线性模型需要有三部分：有相同类型来自指数分布的相互独立的响应变量，一组参数 $ \boldsymbol{\beta}$ 和解释变量（对应的设计矩阵 $ \boldsymbol{X}$），以及一个单调可微的连接函数 $ g$ 使得 $ g(\mu_i)=\boldsymbol{x}_i'\boldsymbol{\beta}$.</p>
+<h2 id="glm-的参数估计求解"><a class="markdownIt-Anchor" href="#glm-的参数估计求解"></a> GLM 的参数估计求解</h2>
+<p>我们知道在观测数目 $ N$ 大于解释变量维数 $ p$ ，且设计矩阵列满秩时，一般的线性回归模型可以求出解析解 $ \hat{\boldsymbol{\beta}}=(\boldsymbol{X}'\boldsymbol{X})^{-1}\boldsymbol{X}'\boldsymbol{y}$，但是对于广义线性模型一般是没有解析解的，因为对对数似然函数求导无法直接解出单纯的关于 $ \boldsymbol{\beta}$ 的函数. 求解 MLE，实际上就是求解下面一般形式的方程</p>
+<p class='katex-block katex-error' title='ParseError: KaTeX parse error: No such environment: equation* at position 7: \begin{̲e̲q̲u̲a̲t̲i̲o̲n̲*̲}̲
+    \frac{\par…'>\begin{equation*}
+    \frac{\partial\ell}{\partial\boldsymbol{\beta}}=\boldsymbol{0}.
+\end{equation*}
+</p>
+<p>而对于这样的方程，一种很常用的求解方式就是 <strong>Newton-Raphson 迭代法</strong>：给定一个方程 $ t(x)=0$，假设第 $ m-1$ 步我们得到的点是 $ (x^{(m-1)},t(x^{(m-1)}))$，在此处的切线斜率为</p>
+<p class='katex-block katex-error' title='ParseError: KaTeX parse error: No such environment: equation* at position 7: \begin{̲e̲q̲u̲a̲t̲i̲o̲n̲*̲}̲
+    t&#039;(x^{(m-1…'>\begin{equation*}
+    t&#039;(x^{(m-1)})\approx\frac{t(x^{(m)})-t(x^{(m-1)})}{x^{(m)}-x^{(m-1)}},
+\end{equation*}
+</p>
+<p>其中两个点横坐标相距很近，以此保证约等号成立. 如果新选取的点 $ x^{(m)}$ 满足方程 $ t(x^{(m)})=0$，那么将其代入，可以反解出</p>
+<p class='katex-block katex-error' title='ParseError: KaTeX parse error: No such environment: equation* at position 7: \begin{̲e̲q̲u̲a̲t̲i̲o̲n̲*̲}̲
+    x^{(m)}=x^…'>\begin{equation*}
+    x^{(m)}=x^{(m-1)}-\frac{t(x^{(m-1)})}{t&#039;(x^{(m-1)})}.
+\end{equation*}
+</p>
+<p>所以我们只要最后检查迭代更新得到的点是否满足收敛条件就可以了. 对于 MLE 的情形，如果现在我们是单参数 $ \theta$，将函数替换为得分函数 $ U$，那么我们就能得到参数的更新式</p>
+<p class='katex-block katex-error' title='ParseError: KaTeX parse error: No such environment: equation* at position 7: \begin{̲e̲q̲u̲a̲t̲i̲o̲n̲*̲}̲
+    \theta^{(m…'>\begin{equation*}
+    \theta^{(m)}=\theta^{(m-1)}-\frac{U(\theta^{(m-1)})}{U&#039;(\theta^{(m-1)})}=\theta^{(m-1)}+\mathfrak{I}^{-1}(\theta^{(m-1)})U(\theta^{(m-1)}).
+\end{equation*}
+</p>
+<p>这就被称为 <strong>Fisher 得分迭代算法</strong>. 对于 GLM 的情况，我们还是从最基本的似然函数开始来推导. 首先对于单一的样本 $ y_i$，其对数似然为</p>
+<p class='katex-block katex-error' title='ParseError: KaTeX parse error: No such environment: equation* at position 7: \begin{̲e̲q̲u̲a̲t̲i̲o̲n̲*̲}̲
+    \ell_i(\th…'>\begin{equation*}
+    \ell_i(\theta_i;y_i)=y_ib(\theta)_i+c(\theta_i)+d(y_i),
+\end{equation*}
+</p>
+<p>并且我们知道 $ \mathbb{E}[Y_i]=\mu_i(\theta_i)=-c'(\theta_i)/b'(\theta_i),g(\mu_i)=\boldsymbol{x}_i'\boldsymbol{\beta}:=\eta_i$. 要求关于系数的偏导数，那么就要分清楚变量间的牵连关系. 通过链式法则，我们有</p>
+<p class='katex-block katex-error' title='ParseError: KaTeX parse error: No such environment: align* at position 7: \begin{̲a̲l̲i̲g̲n̲*̲}̲
+    \frac{\par…'>\begin{align*}
+    \frac{\partial\ell_i}{\partial\beta_j}&amp;=\frac{\partial\ell_i}{\partial\theta_i}\cdot\frac{\partial\theta_i}{\partial\mu_i}\cdot\frac{\partial\mu_i}{\partial\eta_i}\cdot\frac{\partial\eta_i}{\partial\beta_j}\\
+    &amp;=b&#039;(\theta_i)(y_i-\mu_i)\cdot\left[1\left/\left(\frac{\partial\mu_i}{\partial\theta_i}\right)\right.\right]\cdot\left[1\left/\left(\frac{\partial g}{\partial\mu_i}\right)\right.\right]\cdot x_{ij}\\
+    &amp;=\frac{y_i-\mu_i}{\text{Var}(Y_i)\gamma_i}x_{ij}.
+\end{align*}
+</p>
+<p>这里记 $ \gamma_i=\dfrac{\partial\eta_i}{\partial\mu_i}=g'(\mu_i)$. 有了上述结果，我们可以记得分</p>
+<p class='katex-block katex-error' title='ParseError: KaTeX parse error: No such environment: equation* at position 7: \begin{̲e̲q̲u̲a̲t̲i̲o̲n̲*̲}̲
+    U_j=\sum_{…'>\begin{equation*}
+    U_j=\sum_{i=1}^N\frac{\partial\ell_i}{\partial\beta_j}=\sum_{i=1}^N\left(\frac{y_i-\mu_i}{\text{Var}(Y_i)\gamma_i}x_{ij}\right).
+\end{equation*}
+</p>
+<p>而 $ U_j$ 之间的协方差阵（即信息阵）具有形式</p>
+<p class='katex-block katex-error' title='ParseError: KaTeX parse error: No such environment: align* at position 7: \begin{̲a̲l̲i̲g̲n̲*̲}̲
+    \mathfrak{…'>\begin{align*}
+    \mathfrak{I}_{jk}&amp;=\mathbb{E}\left[\sum_{i=1}^N\left(\frac{Y_i-\mu_i}{\text{Var}(Y_i)\gamma_i}x_{ij}\right)\sum_{l=1}^N\left(\frac{Y_l-\mu_l}{\text{Var}(Y_l)\gamma_l}x_{lk}\right)\right]\\
+    &amp;=\sum_{i=1}^N\frac{x_{ij}x_{ik}}{\text{Var}(Y_i)\gamma_i^2}.
+\end{align*}
+</p>
+<p>这是因为不同的 $ Y_i$ 相互独立，再利用方差定义式就得到上述结果，从而我们确定了协方差阵的结构. 现在我们是多参数求导的情况，但我们可以直接把 Fisher 得分算法里的项进行替换. 得到</p>
+<p class='katex-block katex-error' title='ParseError: KaTeX parse error: No such environment: equation* at position 7: \begin{̲e̲q̲u̲a̲t̲i̲o̲n̲*̲}̲
+    \boldsymbo…'>\begin{equation*}
+    \boldsymbol{\beta}^{(m)}=\boldsymbol{\beta}^{(m-1)}+[\mathfrak{I}^{(m-1)}(\boldsymbol{\beta}^{(m-1)})]^{-1}\boldsymbol{U}^{(m-1)}(\boldsymbol{\beta}^{(m-1)}).
+\end{equation*}
+</p>
+<p>这里信息阵 $ \mathfrak{I}=\boldsymbol{X}'\boldsymbol{W}^{-1}\boldsymbol{X}$，其中 $ \boldsymbol{W}$ 是一个对角阵，其对角元为</p>
+<p class='katex-block katex-error' title='ParseError: KaTeX parse error: No such environment: equation* at position 7: \begin{̲e̲q̲u̲a̲t̲i̲o̲n̲*̲}̲
+    w_{ii}=\te…'>\begin{equation*}
+    w_{ii}=\text{Var}(Y_i)\gamma_i^2.
+\end{equation*}
+</p>
+<p>而且需要注意对角元的值采用的是 $ \boldsymbol{\beta}^{(m-1)}$ 时的估计，主要是因为 $ \gamma_i$ 是和 $ \boldsymbol{\eta}_i=\boldsymbol{x}_i'\boldsymbol{\beta}$ 相联系的. 如果再对上面迭代式中的元素以及得分统计量的具体形式进行观察，两侧同乘 $ \mathfrak{I}^{(m-1)}$，右端实际可以写为</p>
+<p class='katex-block katex-error' title='ParseError: KaTeX parse error: No such environment: equation* at position 7: \begin{̲e̲q̲u̲a̲t̲i̲o̲n̲*̲}̲
+    \mathfrak{…'>\begin{equation*}
+    \mathfrak{I}^{(m-1)}\boldsymbol{\beta}^{(m-1)}+\boldsymbol{U}^{(m-1)}=\boldsymbol{X}&#039;\boldsymbol{W}^{-1}\boldsymbol{X\beta}^{(m-1)}+\boldsymbol{U}^{(m-1)}=\boldsymbol{X}&#039;\boldsymbol{W}^{-1}\boldsymbol{z}.
+\end{equation*}
+</p>
+<p>其中 $ z_i=\boldsymbol{x}_i'\boldsymbol{\beta}^{(m-1)}+(y_i-\mu_i)\left(\dfrac{\partial\eta_i}{\partial\mu_i}\right)=\boldsymbol{x}_i'\boldsymbol{\beta}^{(m-1)}+(y_i-\mu_i)\gamma_i$，被称为<strong>工作响应变量（working respose variable）或调整因变量</strong>. 于是迭代方程就可以被写作类似于回归的正规方程的<strong>迭代加权最小二乘（iterative weighted least squares）</strong> 形式</p>
+<p class='katex-block katex-error' title='ParseError: KaTeX parse error: No such environment: equation* at position 7: \begin{̲e̲q̲u̲a̲t̲i̲o̲n̲*̲}̲
+    \boldsymbo…'>\begin{equation*}
+    \boldsymbol{X}&#039;\boldsymbol{W}^{-1}\boldsymbol{X\beta}^{(m)}=\boldsymbol{X}&#039;\boldsymbol{W}^{-1}{z}.
+\end{equation*}
+</p>
+<p>如果我们记 $ \boldsymbol{y}=(y_1,\cdots,y_N)',\boldsymbol{\mu}=(\mu_1,\cdots,\mu_N)',\boldsymbol{\Gamma}=\mathrm{diag}(\gamma_1,\cdots,\gamma_N),\boldsymbol{z}_1=\boldsymbol{\Gamma}(\boldsymbol{y}-\boldsymbol{\mu})$，那么迭代式也可以写成</p>
+<p class='katex-block katex-error' title='ParseError: KaTeX parse error: No such environment: equation* at position 7: \begin{̲e̲q̲u̲a̲t̲i̲o̲n̲*̲}̲
+    \boldsymbo…'>\begin{equation*}
+    \boldsymbol{\beta}^{(m)}=\boldsymbol{\beta}^{(m-1)}+(\boldsymbol{X}&#039;\boldsymbol{W}^{-1}\boldsymbol{X})^{-1}\boldsymbol{X}&#039;\boldsymbol{W^{-1}}\boldsymbol{z}_1.
+\end{equation*}
+</p>
+<p><strong>注意，虽然这里权重矩阵的工作响应变量为了形式的简洁没有写上标，但是其均和 $ \boldsymbol{\beta}^{(m-1)}$ 有关联，$ \gamma_i$ 每次也是都需要重新计算的</strong>. 在真正实现迭代算法的时候有几个细节需要注意，一般我们设置停止条件为 $ ||\boldsymbol{X\beta}^{(m+1)}-\boldsymbol{X\beta}^{(m)}||_2$ 接近零停止，当然也可以是两个系数很接近. 在选取迭代初始值时，一般可以选取 $ \boldsymbol{\beta}^{(0)}=(\boldsymbol{X}'\boldsymbol{X})^{-1}\boldsymbol{X}'\boldsymbol{z}$，其中 $ \boldsymbol{z}=g^{-1}(\boldsymbol{y})$. 需要注意的是，有可能通过逆变换得到的值会出现正负无穷的情况，所以针对特定的响应变量取值需要经过适当处理.</p>
+<div class="note warning no-icon flat"><p>在回归分析/线性模型的课程中，我们已经知道加权最小二乘是为了解决异方差问题的. 在这里我们可以建立一个异方差的线性回归模型</p>
+<p class='katex-block katex-error' title='ParseError: KaTeX parse error: No such environment: equation* at position 7: \begin{̲e̲q̲u̲a̲t̲i̲o̲n̲*̲}̲
+    \boldsymbo…'>\begin{equation*}
+    \boldsymbol{z}=\boldsymbol{X\beta}+\boldsymbol{\zeta},\quad\boldsymbol{\zeta}\sim(\boldsymbol{0},\boldsymbol{W}).
+\end{equation*}
+</p>
+<p>其中 $ \boldsymbol{W}$ 就是在第 $ m-1$ 步获得的权重矩阵. 并且通过和 Fisher 得分算法进行比较我们就知道，$ \boldsymbol{\zeta}=\boldsymbol{\Gamma}(\boldsymbol{y}-\boldsymbol{\mu})$，其分量就是相互独立的，并且我们也不对其分布做任何假定. 而通过加权最小二乘解出来的更新后的 $ \boldsymbol{\beta}^{(m)}$ 恰好就是先前算法中的形式. 这可以看作是工作响应变量的一种解释.<br />
+另一种解释是，我们知道连接函数给出 $ \eta_i=g(\mu_i)$，并且在某个估计 $ \hat{\mu}_i$ 处我们有 $ \gamma_{i0}=\hat{\gamma}_i=\left.\dfrac{\mathrm{d}\eta}{\mathrm{d}\mu}\right|_{\mu=\hat{\mu}_i}$. 在点 $ (\mu_{i0},\eta_{i0})=(\hat{\mu}_i,\hat{\eta}_i)$ 处，我们有 Taylor 展开</p>
+<p class='katex-block katex-error' title='ParseError: KaTeX parse error: No such environment: equation* at position 7: \begin{̲e̲q̲u̲a̲t̲i̲o̲n̲*̲}̲
+    \eta_i\app…'>\begin{equation*}
+    \eta_i\approx\eta_{i0}+\gamma_{i0}(\mu_i-\mu_{i0}).
+\end{equation*}
+</p>
+<p>这里 $ \eta_i,\mu_i$ 实际可以看作真值. 而在我们的模型设定下， $ Y_i=\mu_i+\varepsilon_i$，其中 $ \mathbb{E}[\varepsilon_i]=0$ 且 $ Y_i$ 属于指数族，通过引入独立的响应工作变量 $ Z_i=\boldsymbol{x}_i'\boldsymbol{\beta}+\zeta_i=\eta_i+\zeta_i$，其中 $ \mathbb{E}[\zeta_i]=0$ 且不对其分布做假定，直接使用 $ Y_i,Z_i$ 代替 $ \mu_i,\eta_i$，我们就可以得到</p>
+<p class='katex-block katex-error' title='ParseError: KaTeX parse error: No such environment: equation* at position 7: \begin{̲e̲q̲u̲a̲t̲i̲o̲n̲*̲}̲
+    Z_i=\eta_{…'>\begin{equation*}
+    Z_i=\eta_{i0}+\gamma_{i0}(Y_i-\mu_{i0}).
+\end{equation*}
+</p>
+<p>这样就说明了 $ \text{Var}(\zeta_i)=\text{var}(Z_i)=\text{Var}(Y_i)\gamma_i^2$. 前面使用 $ \eta_{i0},\mu_{i0}$ 是为了和 $ \eta_i,\mu_i$ 进行区分.</p>
+</div>
+<p>在本节末我们给出三个 GLM 常用分布的 Fisher 得分算法的计算式.</p>
+<div style="overflow-x: auto; white-space: nowrap; -webkit-overflow-scrolling: touch;">
+<table>
+<thead>
+<tr>
+<th style="text-align:left">模型（分布 + 链接函数）</th>
+<th style="text-align:left">关系 $ \eta_i = g(\mu_i)$</th>
+<th style="text-align:left">方差 $ \text{Var}(Y_i)$</th>
+<th style="text-align:left">导数 $ \dfrac{\partial \mu_i}{\partial \eta_i}$</th>
+<th style="text-align:left">权重 $ w_{ii}$</th>
+<th style="text-align:left">工作响应 $ z_i$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>正态 + 恒等连接</strong></td>
+<td style="text-align:left">$ \eta_i = \mu_i$</td>
+<td style="text-align:left">$ \sigma^2$</td>
+<td style="text-align:left">$ 1$</td>
+<td style="text-align:left">$ \sigma^2$</td>
+<td style="text-align:left">$ y_i$（<strong>即OLS</strong>）</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>泊松 + 对数连接</strong>（典则）</td>
+<td style="text-align:left">$ \eta_i = \log \mu_i$</td>
+<td style="text-align:left">$ \mu_i$</td>
+<td style="text-align:left">$ \mu_i$</td>
+<td style="text-align:left">$ \dfrac{1}{\mu_i}$</td>
+<td style="text-align:left">$ \eta_i + \dfrac{y_i - \mu_i}{\mu_i}$</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>二项 + Logit 连接</strong>（典则）</td>
+<td style="text-align:left">$ \eta_i = \log\dfrac{\pi_i}{1-\pi_i}$</td>
+<td style="text-align:left">$ n_i\pi_i(1-\pi_i)$</td>
+<td style="text-align:left">$ n_i\pi_i(1-\pi_i)$</td>
+<td style="text-align:left">$ \dfrac{1}{n_i\pi_i(1-\pi_i)}$</td>
+<td style="text-align:left">$ \eta_i + \dfrac{y_i - n_i\pi_i}{n_i\pi_i(1-\pi_i)}$</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>注</strong> 表中的典则意思是<strong>我们选取了 $ \eta_i=b(\theta_i)$ 做连接</strong>，这里 $ b$ 就是在识别指数族时产生的函数，可以回顾前面的内容. <strong>此时权重一定等于对应分布的方差的倒数.</strong> 因为</p>
+<p class='katex-block katex-error' title='ParseError: KaTeX parse error: No such environment: align* at position 7: \begin{̲a̲l̲i̲g̲n̲*̲}̲
+    \gamma_i&amp;=…'>\begin{align*}
+    \gamma_i&amp;=\frac{\partial \eta_i}{\partial\mu_i}=\left.\frac{\partial\eta_i}{\partial\theta_i}\right/\frac{\partial\mu_i}{\partial\theta_i}=\frac{[b&#039;(\theta_i)]^3}{b&#039;&#039;(\theta_i)c&#039;(\theta_i)-c&#039;&#039;(\theta_i)b&#039;(\theta_i)}=\frac{1}{\text{Var}(Y_i)}\\&amp;\Rightarrow w_{ii}=\text{Var}(Y_i)\gamma_i^2=\frac{1}{\text{Var}(Y_i)}.
+\end{align*}
+</p>
+<h2 id="对-glm-进行统计推断"><a class="markdownIt-Anchor" href="#对-glm-进行统计推断"></a> 对 GLM 进行统计推断</h2>
+<p>建立好模型后要做的就是进行统计推断，来检验模型是否能够达到我们的预期以及模型拟合的好坏.<br />
+统计推断的两种常用方法是对真实参数的<strong>区间估计</strong>和针对模型的<strong>假设检验</strong>. 区间估计能够让我们把握估计的准确程度，在模拟实验中区间估计也非常容易操作，以获得一个对参数大致覆盖区间的判断，这比分析统计检验的功效要来得更容易.<br />
+GLM 的假设检验和一般意义上的假设检验相比需要有些注意点. 首先，假设检验是针对两个具有相同概率分布和连接函数的 GLM 而言的，原假设 $ H_0$ 下指定的是更简单的模型，其必须是某个更通用的模型的特例，而备择假设对应的模型相比原假设的模型有更多参数，约束更少. 如果接受 $ H_0$，其意义是更简单的模型的拟合效果接近于复杂模型，根据<strong>简约原则（parsimony）</strong> 我们应当使用参数更少的模型，否则应当使用更复杂的模型. 而有很多统计量可以衡量模型拟合数据的好坏，其被称为<strong>拟合优度统计量（goodness of fit statistics）</strong>. 可以基于在有约束情况下的对数似然函数值，还可以使用平方误差等等. 具体的步骤可以概括如下：</p>
+<ol>
+<li>确定原假设 $ H_0$：一个模型 $ M_0$ 或者参数空间 $ \Omega_0$，以及备择假设 $ H_1$：一个更通用的模型 $ M_1$，满足 $ M_0$ 是 $ M_1$ 的特例，或者是一个空间 $ \Omega$ 使得 $ \Omega_0\subset\Omega$；</li>
+<li>拟合模型 $ M_0,M_1$ 并计算对应的拟合优度统计量 $ G_0,G_1$；</li>
+<li>计算拟合带来的优度提升，一般而言为 $ G_1-G_0$，但也可能是 $ G_1/G_0$，比如说似然比统计量（但取对数就变成了前者）；</li>
+<li>使用 $ G_1-G_0$ 的抽样分布来做假设检验</li>
+</ol>
+<p class='katex-block katex-error' title='ParseError: KaTeX parse error: No such environment: equation* at position 7: \begin{̲e̲q̲u̲a̲t̲i̲o̲n̲*̲}̲
+    H_0:\theta…'>\begin{equation*}
+    H_0:\theta\in\Omega_0(G_1=G_0)\quad H_1:\theta\in\Omega\backslash\Omega_0(G_1&gt;G_0).
+\end{equation*}
+</p>
+<ol start="5">
+<li>根据检验的结果选取最后使用的模型.</li>
+</ol>
+<h3 id="常用统计量"><a class="markdownIt-Anchor" href="#常用统计量"></a> 常用统计量</h3>
+<h4 id="wald-统计量"><a class="markdownIt-Anchor" href="#wald-统计量"></a> Wald 统计量</h4>
+<p>无论是区间估计还是假设检验，我们都需要知道抽样分布. 精确的抽样分布往往难以显式表达，但是我们可以利用中心极限定理来得到一个渐近正态分布，据此来做统计推断. 最一般的结果就是，假设有一个统计量的随机向量 $ \boldsymbol{S}\in\mathbb{R}^p$，其协方差阵为 $ \boldsymbol{V}$ 且可逆，那么根据多元正态分布的性质可知， $ \boldsymbol{V}^{-1/2}(\boldsymbol{S}-\mathbb{E}[S])\stackrel{d}{\longrightarrow}N(\boldsymbol{0},\boldsymbol{I}_p)$，从而</p>
+<p class='katex-block katex-error' title='ParseError: KaTeX parse error: No such environment: equation* at position 7: \begin{̲e̲q̲u̲a̲t̲i̲o̲n̲*̲}̲
+    (\boldsymb…'>\begin{equation*}
+    (\boldsymbol{S}-\mathbb{E}[\boldsymbol{S}])&#039;\boldsymbol{V}^{-1}(\boldsymbol{S}-\mathbb{E}[\boldsymbol{S}])\stackrel{d}{\longrightarrow}\chi^2(p).
+\end{equation*}
+</p>
+<p>这样的统计量被称为<strong>Wald 统计量</strong>. 将这个结果用到 Fisher 得分算法的得分统计量上（假设 $ \boldsymbol{\beta}$ 有 $ p$ 个参数，从而 $ \boldsymbol{U}\in\mathbb{R}^p$），由于 $ \mathbb{E}[\boldsymbol{U}]=0,\text{Cov}(\boldsymbol{U})=\mathfrak{I}$，因此我们有</p>
+<p class='katex-block katex-error' title='ParseError: KaTeX parse error: No such environment: equation* at position 7: \begin{̲e̲q̲u̲a̲t̲i̲o̲n̲*̲}̲
+    \boldsymbo…'>\begin{equation*}
+    \boldsymbol{U}&#039;\mathfrak{I}^{-1}\boldsymbol{U}\stackrel{d}{\longrightarrow}\chi^2(p).
+\end{equation*}
+</p>
+<p>对于 MLE，上面的统计量还不够用. 现在我们想要获得 GLM 中参数估计 $ \hat{\boldsymbol{\beta}}$ 的渐近分布，由多元函数的 Taylor 展开，任意 $ \boldsymbol{\beta},\hat{\boldsymbol{\beta}}$，我们有<strong>得分统计量</strong>的渐近分布</p>
+<p class='katex-block katex-error' title='ParseError: KaTeX parse error: No such environment: equation* at position 7: \begin{̲e̲q̲u̲a̲t̲i̲o̲n̲*̲}̲
+    \ell(\bold…'>\begin{equation*}
+    \ell(\boldsymbol{\beta})=\ell(\hat{\boldsymbol{\beta}})+(\boldsymbol{\beta}-\hat{\boldsymbol{\beta}})&#039;\boldsymbol{U}(\hat{\boldsymbol{\beta}})-\frac{1}{2}(\boldsymbol{\beta}-\hat{\boldsymbol{\beta}})&#039;\mathfrak{I}(\hat{\boldsymbol{\beta}})(\boldsymbol{\beta}-\hat{\boldsymbol{\beta}})+o(||\boldsymbol{\beta}-\hat{\boldsymbol{\beta}}||).
+\end{equation*}
+</p>
+<p>而对于得分统计量，我们又有</p>
+<p class='katex-block katex-error' title='ParseError: KaTeX parse error: No such environment: equation* at position 7: \begin{̲e̲q̲u̲a̲t̲i̲o̲n̲*̲}̲
+    \boldsymbo…'>\begin{equation*}
+    \boldsymbol{U}(\boldsymbol{\beta})=\boldsymbol{U}(\hat{\boldsymbol{\beta}})-\mathfrak{I}(\hat{\boldsymbol{\beta}})(\boldsymbol{\beta}-\hat{\boldsymbol{\beta}})+o(||\boldsymbol{\beta}-\hat{\boldsymbol{\beta}}||).
+\end{equation*}
+</p>
+<p>如果 $ \hat{\boldsymbol{\beta}}$ 是 MLE，那么有 $ \boldsymbol{U}(\hat{\boldsymbol{\beta}})=\boldsymbol{0}$. 从而近似地有</p>
+<p class='katex-block katex-error' title='ParseError: KaTeX parse error: No such environment: equation* at position 7: \begin{̲e̲q̲u̲a̲t̲i̲o̲n̲*̲}̲
+    \hat{\bold…'>\begin{equation*}
+    \hat{\boldsymbol{\beta}}-\boldsymbol{\beta}=\mathfrak{I}^{-1}(\hat{\boldsymbol{\beta}})\boldsymbol{U}(\boldsymbol{\beta}).
+\end{equation*}
+</p>
+<p>由于 MLE 具有相合性，因此 $ \hat{\boldsymbol{\beta}}\stackrel{p}{\longrightarrow}\boldsymbol{\beta}$，并且由于信息阵可以看作是两者的连续函数，因此再由连续映射定理就知道 $ \mathfrak{I}(\hat{\boldsymbol{\beta}})\stackrel{d}{\longrightarrow}\mathfrak{I}(\boldsymbol{\beta})$. <strong>因此如果我们将 $ \mathfrak{I}$ 视为一个常数</strong>，那么我们就可以认为 $ \hat{\boldsymbol{\beta}}$ 是 $ \boldsymbol{\beta}$ 的一个无偏估计，因为真实的得分统计量具有性质 $ \mathbb{E}[\boldsymbol{U}]=\boldsymbol{0}$. 此外我们还有协方差阵</p>
+<p class='katex-block katex-error' title='ParseError: KaTeX parse error: No such environment: equation* at position 7: \begin{̲e̲q̲u̲a̲t̲i̲o̲n̲*̲}̲
+    \mathbb{E}…'>\begin{equation*}
+    \mathbb{E}[(\hat{\boldsymbol{\beta}}-\boldsymbol{\beta})(\hat{\boldsymbol{\beta}}-\boldsymbol{\beta})&#039;]=\mathfrak{I}^{-1}\mathbb{E}[\boldsymbol{UU}&#039;]\mathfrak{I}^{-1}=\mathfrak{I}^{-1}.
+\end{equation*}
+</p>
+<p>于是我们就可以得到对应的 Wald 统计量为</p>
+<p class='katex-block katex-error' title='ParseError: KaTeX parse error: No such environment: equation* at position 7: \begin{̲e̲q̲u̲a̲t̲i̲o̲n̲*̲}̲
+    (\hat{\bol…'>\begin{equation*}
+    (\hat{\boldsymbol{\beta}}-\boldsymbol{\beta})&#039;\mathfrak{I}(\hat{\boldsymbol{\beta}})(\hat{\boldsymbol{\beta}}-\boldsymbol{\beta})\stackrel{d}{\longrightarrow}\chi^2(p).
+\end{equation*}
+</p>
+<p>而对于单参数情形，更常用的是渐近正态分布 $ \hat{\beta}\sim N(\beta,\mathfrak{I}^{-1})$.</p>
+<h4 id="似然比统计量与偏差"><a class="markdownIt-Anchor" href="#似然比统计量与偏差"></a> 似然比统计量与偏差</h4>
+<p>一种评估模型拟合充分性的方法是将其与一个有最大数量可估参数的一般性模型进行对比，这种参数数量非常多以至于没有任何模型能比其拥有更多参数的模型被称为<strong>饱和模型（saturated model）</strong>. 当然，我们仍然要求其具有和我们要做假设检验模型相同的分布、连接函数. 如果我们有 $ N$ 个观测，并且每一个线性成分 $ \eta_i=\boldsymbol{x}_i'\boldsymbol{\beta}$ 都可能会互不相同，那么饱和模型就可以用 $ N$ 个参数来表示，这也被称为<strong>最大模型（maximal model）</strong>. 如果部分观测具有完全相同的线性因子水平和协变量取值，这些观测称为<strong>重复观测（replicates）</strong>. 此时饱和模型可估计的参数数量可能会小于 $ N$. 对于只有一个参数的模型，我们称之为<strong>最小模型（minimal model）</strong>，而对于我们在原假设中考察的模型则称之为<strong>约简模型（reduced model）</strong>，在备择假设中考察的模型称为 <strong>全模型（full model）</strong>，并且全模型的参数一定要比约简模型要多. 如果用 $ \Omega_0,\Omega_r,\Omega_f,\Omega_m,\Omega_s$ 分别表示最小模型、约简模型、全模型、最大模型、饱和模型的参数空间，那么有</p>
+<p class='katex-block katex-error' title='ParseError: KaTeX parse error: No such environment: equation* at position 7: \begin{̲e̲q̲u̲a̲t̲i̲o̲n̲*̲}̲
+    \Omega_0\s…'>\begin{equation*}
+    \Omega_0\subseteq\Omega_r\subset\Omega_f\subseteq\Omega_m\subseteq\Omega_s.
+\end{equation*}
+</p>
+<p>接下来我们定义似然比统计量. 定义 $ \hat{\boldsymbol{\beta}}_f,\hat{\boldsymbol{\beta}}_r$ 是全模型和约简模型的极大似然估计，对应的似然函数最大值即 $ L(\hat{\boldsymbol{\beta}}_f;\boldsymbol{y}),L(\hat{\boldsymbol{\beta}}_r;\boldsymbol{y})$. 那么约简模型和全模型之间的<strong>似然比统计量（likelihood ratio statistic）定义为</strong></p>
+<p class='katex-block katex-error' title='ParseError: KaTeX parse error: No such environment: equation* at position 7: \begin{̲e̲q̲u̲a̲t̲i̲o̲n̲*̲}̲
+    \lambda=\l…'>\begin{equation*}
+    \lambda=\lambda(\boldsymbol{y};\Omega_r;\Omega_f)=\frac{\max_{\boldsymbol{\beta}\in\Omega_r}L(\boldsymbol{\beta};\boldsymbol{y})}{\max_{\boldsymbol{\beta}\in\Omega_f}L(\boldsymbol{\beta};\boldsymbol{y})}=\frac{L(\hat{\boldsymbol{\beta}}_r;\boldsymbol{y})}{L(\hat{\boldsymbol{\beta}}_f;\boldsymbol{y})}\in(0,1].
+\end{equation*}
+</p>
+<p>如果我们将似然比统计量取对数再乘 $ -2$，就得到了<strong>Wilks $ \lambda$ 统计量</strong></p>
+<p class='katex-block katex-error' title='ParseError: KaTeX parse error: No such environment: equation* at position 7: \begin{̲e̲q̲u̲a̲t̲i̲o̲n̲*̲}̲
+    -2\log\lam…'>\begin{equation*}
+    -2\log\lambda=2[\log L(\hat{\boldsymbol{\beta}}_f;\boldsymbol{y})-\log L(\hat{\boldsymbol{\beta}}_r;\boldsymbol{y})]=2[\ell(\hat{\boldsymbol{\beta}}_f;\boldsymbol{y})-\ell(\hat{\boldsymbol{\beta}}_r;\boldsymbol{y})].
+\end{equation*}
+</p>
+<p>其中 $ \ell$ 是对数似然函数. 这个值越小，说明约简模型的拟合能力和全模型相差不大，越大则说明全模型拟合能力显著好于约简模型.<br />
+现在的问题是我们怎么界定接受约简模型和全模型的临界值. 为此，我们需要获得统计量的抽样分布. 在此之前，我们再定义一个统计量：<strong>偏差（deviance）</strong>，其也被称为对数似然比统计量.</p>
+<p class='katex-block katex-error' title='ParseError: KaTeX parse error: No such environment: equation* at position 7: \begin{̲e̲q̲u̲a̲t̲i̲o̲n̲*̲}̲
+    D=2[\ell(\…'>\begin{equation*}
+    D=2[\ell(\hat{\boldsymbol{\beta}}_{\max};\boldsymbol{y})-\ell(\hat{\boldsymbol{\beta}};\boldsymbol{y})].
+\end{equation*}
+</p>
+<p>这里 $ \hat{\boldsymbol{\beta}}$ 可以是任意模型的估计，而 $ \hat{\boldsymbol{\beta}}_{\max}$ 是最大模型的参数估计（<strong>在后续的语境中，我们一般不区分最大模型和饱和模型，其含义基本可以认为是一致的，即两者等价</strong>）. 对于某一真实参数 $ \boldsymbol{\beta}$ 和其 MLE $ \hat{\boldsymbol{\beta}}$，在对似然函数做 Taylor 展开并扔掉高阶项之后，我们有</p>
+<p class='katex-block katex-error' title='ParseError: KaTeX parse error: No such environment: equation* at position 7: \begin{̲e̲q̲u̲a̲t̲i̲o̲n̲*̲}̲
+    \ell(\bold…'>\begin{equation*}
+    \ell(\boldsymbol{\beta})-\ell(\hat{\boldsymbol{\beta}})=-\frac{1}{2}(\boldsymbol{\beta}-\hat{\boldsymbol{\beta}})&#039;\mathfrak{I}(\hat{\boldsymbol{\beta}})(\boldsymbol{\beta}-\hat{\boldsymbol{\beta}}),
+\end{equation*}
+</p>
+<p>从而统计量</p>
+<p class='katex-block katex-error' title='ParseError: KaTeX parse error: No such environment: equation* at position 7: \begin{̲e̲q̲u̲a̲t̲i̲o̲n̲*̲}̲
+    2[\ell(\ha…'>\begin{equation*}
+    2[\ell(\hat{\boldsymbol{\beta}};\boldsymbol{y})-\ell(\boldsymbol{\beta};\boldsymbol{y})]=(\boldsymbol{\beta}-\hat{\boldsymbol{\beta}})&#039;\mathfrak{I}(\hat{\boldsymbol{\beta}})(\boldsymbol{\beta}-\hat{\boldsymbol{\beta}})\stackrel{d}{\longrightarrow}\chi^2(p).
+\end{equation*}
+</p>
+<p>这里 $ p$ 是使用的模型中包含的参数数量. 现在我们对偏差统计量进行分解，有</p>
+<p class='katex-block katex-error' title='ParseError: KaTeX parse error: No such environment: equation* at position 7: \begin{̲e̲q̲u̲a̲t̲i̲o̲n̲*̲}̲
+    D=2[\ell(\…'>\begin{equation*}
+    D=2[\ell(\hat{\boldsymbol{\beta}}_{\max};\boldsymbol{y})-\ell(\boldsymbol{\beta}_{\max};\boldsymbol{y})]-2[\ell(\hat{\boldsymbol{\beta}};\boldsymbol{y})-\ell(\boldsymbol{\beta};\boldsymbol{y})]+2[\ell(\boldsymbol{\beta}_{\max};\boldsymbol{y})-\ell(\boldsymbol{\beta};\boldsymbol{y})].
+\end{equation*}
+</p>
+<p>于是第一项渐近服从 $ \chi^2(m)$ 分布（需要看饱和模型中是否存在复制现象，一般来说不存在，自由度就等于样本量），第二项服从 $ \chi^2(p)$ 分布，将第三项记为 $ \nu$ 为一确定常数. 根据 Cochran 分解定理（可以看<a href="/2026/03/15/%E4%B8%89%E5%A4%A7%E6%8A%BD%E6%A0%B7%E5%88%86%E5%B8%83%E5%9C%A8%E5%A4%9A%E5%85%83%E6%AD%A3%E6%80%81%E6%80%BB%E4%BD%93%E6%83%85%E5%BD%A2%E4%B8%8B%E7%9A%84%E6%8E%A8%E5%B9%BF/" title="三大抽样分布在多元正态总体情形下的推广">三大抽样分布在多元正态总体情形下的推广</a>中的相关内容），我们近似有</p>
+<p class='katex-block katex-error' title='ParseError: KaTeX parse error: No such environment: equation* at position 7: \begin{̲e̲q̲u̲a̲t̲i̲o̲n̲*̲}̲
+    D\sim\chi^…'>\begin{equation*}
+    D\sim\chi^2(m-p,\nu).
+\end{equation*}
+</p>
+<p>其中 $ \nu$ 是非中心参数. 如果观测 $ Y_i$ 服从正态分布，也就是普通线性模型的情形，那么 $ D$ 就是精确的卡方分布，但其依赖于未知参数 $ \sigma^2$，因而不能用来直接作为拟合优度检验统计量，但是我们可以通过独立卡方分布的相除来消去未知的 $ \sigma^2$ 来得到 F 分布. 而对于其他分布，偏差就只能是近似的卡方分布. 但二项分布和泊松分布对应的偏差可以用于直接计算. 具体例子在后续会进行说明.<br />
+如果我们将全模型的偏差和约简模型的偏差作差，那么就可以用于两者系数的假设检验. 假设 $ H_0$ 对应的约简模型的真实系数为 $ \boldsymbol{\beta}_0\in\mathbb{R}^q$，对应 MLE 为 $ \hat{\boldsymbol{\beta}}_0\in\mathbb{R}^p$，全模型类似地有 $ \boldsymbol{\beta}_1,\hat{\boldsymbol{\beta}}_1$，注意前者的系数包含在后者中. 那么两者之差很容易算出为</p>
+<p class='katex-block katex-error' title='ParseError: KaTeX parse error: No such environment: align* at position 7: \begin{̲a̲l̲i̲g̲n̲*̲}̲
+    \Delta D&amp;=…'>\begin{align*}
+    \Delta D&amp;=D_0-D_1=2[\ell(\hat{\boldsymbol{\beta}}_{\max};\boldsymbol{y})-\ell(\hat{\boldsymbol{\beta}}_0;\boldsymbol{y})]-2[\ell(\hat{\boldsymbol{\beta}}_{\max};\boldsymbol{y})-\ell(\hat{\boldsymbol{\beta}}_1;\boldsymbol{y})]\\
+    &amp;=2[\ell(\hat{\boldsymbol{\beta}}_1;\boldsymbol{y})-\ell(\hat{\boldsymbol{\beta}}_0;\boldsymbol{y})].
+\end{align*}
+</p>
+<p>如果两个模型都能比较好地描述数据，也就是非中心参数可以视为零，那么我们有 $ D_0\sim\chi^2(N-q),D_1\sim\chi^2(N-p)$，从而由 Cochran 分解定理知近似地有</p>
+<p class='katex-block katex-error' title='ParseError: KaTeX parse error: No such environment: equation* at position 7: \begin{̲e̲q̲u̲a̲t̲i̲o̲n̲*̲}̲
+    \Delta D\s…'>\begin{equation*}
+    \Delta D\sim\chi^2(p-q).
+\end{equation*}
+</p>
+<p><strong>这一结论在后续的模型检验中常常会用到，所以需要重视.</strong><br />
+如果约简模型不能很好地描述数据，那么非中心参数 $ \nu$ 会比较远离 $ 0$，偏差 $ D_0$ 会比理论卡方分布中获得的值来得更大. 如果全模型能比较好地描述数据但约简模型不能，那么 $ \Delta D$ 就会比预期的 $ \chi^2(p-q)$ 中获得的偏差之差来得更大一些.</p>
+<h2 id="使用-glm-进行实际数据的建模与统计推断流程"><a class="markdownIt-Anchor" href="#使用-glm-进行实际数据的建模与统计推断流程"></a> 使用 GLM 进行实际数据的建模与统计推断流程</h2>
+<h3 id="二分类变量与逻辑回归"><a class="markdownIt-Anchor" href="#二分类变量与逻辑回归"></a> 二分类变量与逻辑回归</h3>
+<h4 id="建模思路"><a class="markdownIt-Anchor" href="#建模思路"></a> 建模思路</h4>
+<p>我们知道事件成功与否可以用一个博努利随机变量 $ Z$ 来表示， $ Z=1$ 表示成功，其概率为 $ \pi$. 如果我们进行了多次试验并且试验成功概率均相同，记为 $ \pi_i=\pi$，那么随机变量 $ Y=\sum_{i=1}^nZ_i\sim b(n,\pi)$，其表示 $ n$ 次试验中成功的次数. 再将问题考虑得更广泛一些，如果我们现在有 $ N$ 个独立的试验组，第 $ i$ 组进行了 $ n_i$ 次试验，并且其成功概率为 $ \pi_i$，那么这 $ N$ 组就分别对应一个二项随机变量 $ Y_1,\cdots,Y_N$. 易知 $ \mathbb{E}[Y_i]=n_i\pi_i,\text{Var}(Y_i)=n_i\pi_i(1-\pi_i)$. 我们可以将结果整理成一个 $ 2\times N$ 的列联表：</p>
+<div style="overflow-x: auto; white-space: nowrap; -webkit-overflow-scrolling: touch;">
+<table>
+<thead>
+<tr>
+<th style="text-align:left">单元格类型</th>
+<th style="text-align:center">第 $ 1$ 组</th>
+<th style="text-align:center">$ \cdots$</th>
+<th style="text-align:center">第 $ i$ 组</th>
+<th style="text-align:center">$ \cdots$</th>
+<th style="text-align:center">第 $ N$ 组</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>成功</strong></td>
+<td style="text-align:center">$ y_1$</td>
+<td style="text-align:center">$ \cdots$</td>
+<td style="text-align:center">$ y_i$</td>
+<td style="text-align:center">$ \cdots$</td>
+<td style="text-align:center">$ y_N$</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>失败</strong></td>
+<td style="text-align:center">$ n_1 - y_1$</td>
+<td style="text-align:center">$ \cdots$</td>
+<td style="text-align:center">$ n_i - y_i$</td>
+<td style="text-align:center">$ \cdots$</td>
+<td style="text-align:center">$ n_N - y_N$</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>总和</strong></td>
+<td style="text-align:center">$ n_1$</td>
+<td style="text-align:center">$ \cdots$</td>
+<td style="text-align:center">$ n_i$</td>
+<td style="text-align:center">$ \cdots$</td>
+<td style="text-align:center">$ n_N$</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>其联合的对数似然函数为</p>
+<p class='katex-block katex-error' title='ParseError: KaTeX parse error: No such environment: equation* at position 7: \begin{̲e̲q̲u̲a̲t̲i̲o̲n̲*̲}̲
+    \ell(\pi_1…'>\begin{equation*}
+    \ell(\pi_1,\cdots,\pi_N;y_1,\cdots,y_N)=\sum_{i=1}^N\left[y_i\log\left(\frac{\pi_i}{1-\pi_i}\right)+n_i\log(1-\pi_i)+\log\binom{n_i}{y_i}\right].
+\end{equation*}
+</p>
+<p>我们现在的目标是对 $ \pi_i$ 进行建模，其刻画是 $ P_i=Y_i/n_i$. 最简单的办法是采用 $ \pi_i=\boldsymbol{x}_i'\boldsymbol{\beta}$ 的线性模型. <strong>但是这种方法有相当明显的缺点，因为概率必须是在 $ [0,1]$ 上的值，而线性回归会导致算出来的概率值有很大可能落在区间以外.</strong><br />
+现在我们就想要解决这个问题. 有两种视角可以理解对成功概率的建模. 我们首先将观测到的二分类变量 $ Y_i$ 称为<strong>显变量（manifest response）</strong>，而我们另外定义一个<strong>潜变量（latent response）</strong> $ Y_i^{\ast}$，其为取值为整个实数轴的连续型随机变量，并且我们有关系 $ Y_i=1$ 当且仅当 $ Y_i^{\ast}&gt;\theta$，其中 $ \theta$ 称为<strong>阈值（threshold）</strong>. 比如说对于给病人用药，只有当剂量超过一定阈值时才能起到作用，表现为病人症状的好转. 根据定义我们知道</p>
+<p class='katex-block katex-error' title='ParseError: KaTeX parse error: No such environment: equation* at position 7: \begin{̲e̲q̲u̲a̲t̲i̲o̲n̲*̲}̲
+    \pi_i=\mat…'>\begin{equation*}
+    \pi_i=\mathbb{P}(Y_i=1)=\mathbb{P}(Y_i^{\ast}&gt;\theta).
+\end{equation*}
+</p>
+<p>不失一般性，我们可以假定阈值为 $ 0$，以及 $ \text{Var}(Y_i^{\ast})=1$（因为我们可以通过位置尺度族将任何随机变量进行变换，将确定的阈值吸收到随机变量自身）. 我们不妨假定 $ Y_i^{\ast}=\boldsymbol{x}_i'\boldsymbol{\beta}+U_i$，其中 $ U_i\sim F(u)$. 那么有</p>
+<p class='katex-block katex-error' title='ParseError: KaTeX parse error: No such environment: equation* at position 7: \begin{̲e̲q̲u̲a̲t̲i̲o̲n̲*̲}̲
+    \pi_i=\mat…'>\begin{equation*}
+    \pi_i=\mathbb{P}(U_i&gt;-\boldsymbol{x}_i&#039;\boldsymbol{\beta})=1-F(-\boldsymbol{x}_i&#039;\boldsymbol{\beta}):=1-F(-\eta_i).
+\end{equation*}
+</p>
+<p>如果 $ U_i$ 的分布关于零对称，即 $ F(u)+F(-u)=1$，那么我们还有</p>
+<p class='katex-block katex-error' title='ParseError: KaTeX parse error: No such environment: equation* at position 7: \begin{̲e̲q̲u̲a̲t̲i̲o̲n̲*̲}̲
+    \pi_i=1-F(…'>\begin{equation*}
+    \pi_i=1-F(-\eta_i)=F(\eta_i)=F(\boldsymbol{x}_i&#039;\boldsymbol{\beta}).
+\end{equation*}
+</p>
+<p>此时 $ \eta_i=F^{-1}(\pi_i)$. 我们将 $ Y_i^{\ast}$ 的分布 $ F$ 对应的概率密度函数 $ f$ 称为<strong>容忍度分布（tolerance distribution）</strong>，因此我们总是可以用容忍度分布来对概率进行建模以保证概率落在区间 $ [0,1]$ 内，即</p>
+<p class='katex-block katex-error' title='ParseError: KaTeX parse error: No such environment: equation* at position 7: \begin{̲e̲q̲u̲a̲t̲i̲o̲n̲*̲}̲
+    \pi=\int_{…'>\begin{equation*}
+    \pi=\int_{-\infty}^tf(s)\mathrm{d}s.
+\end{equation*}
+</p>
+<p>历史上，首次为二项数据使用回归型模型建模的场景是生物测定，目的是通过施用剂量预测死亡概率 $ \pi$（这样的数据称为<strong>量子/全或无反应（quantal response）</strong>）. 现在我们以一个比较简单的 GLM 的例子来对成功概率进行建模，假设模型中仅有一个协变量，即</p>
+<p class='katex-block katex-error' title='ParseError: KaTeX parse error: No such environment: equation* at position 7: \begin{̲e̲q̲u̲a̲t̲i̲o̲n̲*̲}̲
+    g(\pi)=\pi…'>\begin{equation*}
+    g(\pi)=\pi=\beta_0+\beta_1 x.
+\end{equation*}
+</p>
+<h4 id="常用容忍度分布及单一协变量情形"><a class="markdownIt-Anchor" href="#常用容忍度分布及单一协变量情形"></a> 常用容忍度分布及单一协变量情形</h4>
+<p>我们使用不同的容忍度分布来对概率进行建模. 如果容忍度分布是 $ [c_1,c_2]$ 上的均匀分布（<strong>即对自变量/预测子的取值范围直接做限制</strong>），那么我们有</p>
+<p class='katex-block katex-error' title='ParseError: KaTeX parse error: No such environment: equation* at position 7: \begin{̲e̲q̲u̲a̲t̲i̲o̲n̲*̲}̲
+    \pi=\int_{…'>\begin{equation*}
+    \pi=\int_{c_1}^{x}\frac{1}{c_2-c_1}\mathrm{d}t=\frac{x}{c_2-c_1}-\frac{c_1}{c_2-c_1},\quad x\in[c_1,c_2].
+\end{equation*}
+</p>
+<p>也就是说 $ \pi$ 实际上具有线性函数的形式，只不过我们对区间进行了限制，因此我们可以直接利用恒等连接函数，然后得到 $ \beta_0=\dfrac{-c_1}{c_2-c_1},\beta_1=\dfrac{1}{c_2-c_1}$. 可以看到，由于两个系数估计只要在区间确定的时候，就一直是固定的，因此在实际建模中并没有什么用处，而且使用限制很多，所以我们不采用.<br />
+现在我们假设容忍度分布是正态分布 $ N(\mu,\sigma^2)$，我们就可以获得 <strong>Probit 模型</strong></p>
+<p class='katex-block katex-error' title='ParseError: KaTeX parse error: No such environment: equation* at position 7: \begin{̲e̲q̲u̲a̲t̲i̲o̲n̲*̲}̲
+    \pi=\frac{…'>\begin{equation*}
+    \pi=\frac{1}{\sqrt{2\pi}\sigma}\int_{-\infty}^x\exp\left[-\frac{1}{2}\left(\frac{s-\mu}{\sigma}\right)^2\right]\mathrm{d}s=\Phi\left(\frac{x-\mu}{\sigma}\right).
+\end{equation*}
+</p>
+<p>其中 $ \Phi$ 是标准正态分布的分布函数. 从而我们取连接函数 $ g=\Phi^{-1}$，得到 $ \beta_0=-\dfrac{\mu}{\sigma},\beta_1=\dfrac{1}{\sigma}$. Probit 模型一般用于生物科学和社会领域，因为其较好地反映了自然规律.<br />
+接下来我们使用逻辑分布</p>
+<p class='katex-block katex-error' title='ParseError: KaTeX parse error: No such environment: equation* at position 7: \begin{̲e̲q̲u̲a̲t̲i̲o̲n̲*̲}̲
+    f(s)=\frac…'>\begin{equation*}
+    f(s)=\frac{\beta_1\exp(\beta_0+\beta_1 s)}{[1+\exp(\beta_0+\beta_1s)]^2}\Rightarrow\int_{-\infty}^xf(s)\mathrm{d}s=\frac{\exp(\beta_0+\beta_1 x)}{1+\exp(\beta_0+\beta_1x)}.
+\end{equation*}
+</p>
+<p>得到的模型称为<strong>逻辑模型（logistic/logit model）</strong>. 给出的相应连接函数为</p>
+<p class='katex-block katex-error' title='ParseError: KaTeX parse error: No such environment: equation* at position 7: \begin{̲e̲q̲u̲a̲t̲i̲o̲n̲*̲}̲
+    \log\left(…'>\begin{equation*}
+    \log\left(\frac{\pi}{1-\pi}\right)=\beta_0+\beta_1x.
+\end{equation*}
+</p>
+<p>左式恰好就是二项分布/博努利分布的自然参数，其被称为<strong>逻辑函数</strong>.<br />
+还有一个用于剂量响应数据建模的分布是<strong>极值分布（extreme distribution）</strong></p>
+<p class='katex-block katex-error' title='ParseError: KaTeX parse error: No such environment: equation* at position 7: \begin{̲e̲q̲u̲a̲t̲i̲o̲n̲*̲}̲
+    f(s)=\beta…'>\begin{equation*}
+    f(s)=\beta_1\exp[(\beta_0+\beta_1 s)-\exp(\beta_0+\beta_1s)],
+\end{equation*}
+</p>
+<p>于是我们可以得到</p>
+<p class='katex-block katex-error' title='ParseError: KaTeX parse error: No such environment: equation* at position 7: \begin{̲e̲q̲u̲a̲t̲i̲o̲n̲*̲}̲
+    \pi=1-\exp…'>\begin{equation*}
+    \pi=1-\exp[-\exp(\beta_0+\beta_1s)],
+\end{equation*}
+</p>
+<p>从而可以解出连接函数为 $ \log[-\log(1-\pi)]$，其被称为<strong>互补对数-对数函数（complementary log-log function）</strong>. 这个模型和逻辑模型、probit 模型在 $ \pi$ 的值在 $ 0.5$ 附近时，分布函数的形状是相似的，但是当概率趋向于 $ 0$ 或者 $ 1$ 时其尾部特征会有较大差异.</p>
+<h4 id="逻辑回归"><a class="markdownIt-Anchor" href="#逻辑回归"></a> 逻辑回归</h4>
+<p>我们上面考虑的是只有一个协变量的情形，而实际上我们还可以将情况推广到多个指标的情形. 最常用的就是<strong>逻辑回归（logistic regression）</strong>，这是用于二分类或者二项随机变量建模的最常用的方式，并且其可以用于连续型变量的方差分析. 此时我们有</p>
+<p class='katex-block katex-error' title='ParseError: KaTeX parse error: No such environment: equation* at position 7: \begin{̲e̲q̲u̲a̲t̲i̲o̲n̲*̲}̲
+    \text{logi…'>\begin{equation*}
+    \text{logit}(\pi_i)=\log\left(\frac{\pi_i}{1-\pi_i}\right)=\boldsymbol{x}_i&#039;\boldsymbol{\beta}.
+\end{equation*}
+</p>
+<p>对于因子型变量（即不区分先后顺序和数值），需要引入哑变量用于建模，而对于协变量，则是连续的数值. 通过极大化联合似然函数</p>
+<p class='katex-block katex-error' title='ParseError: KaTeX parse error: No such environment: equation* at position 7: \begin{̲e̲q̲u̲a̲t̲i̲o̲n̲*̲}̲
+    \ell(\bold…'>\begin{equation*}
+    \ell(\boldsymbol{\pi};\boldsymbol{y})=\sum_{i=1}^N\left[y_i\log\left(\frac{\pi_i}{1-\pi_i}\right)+n_i\log(1-\pi_i)+\log\binom{n_i}{y_i}\right].
+\end{equation*}
+</p>
+<p>我们就可以得到对应的参数估计.<br />
+对于二项分布，我们现在很容易可以导出其偏差. 饱和模型共有 $ N$ 个参数 $ \pi_1,\cdots,\pi_N$，为了最好拟合数据，其估计分别就是 $ y_i/n_i$. 而对于使用其他模型拟合的观测值我们就将其记为 $ \hat{y}_1,\cdots,\hat{y}_N$，并且 $ \hat{\pi}_i=\hat{y}_i/n_i$. 于是不难得到</p>
+<p class='katex-block katex-error' title='ParseError: KaTeX parse error: No such environment: equation* at position 7: \begin{̲e̲q̲u̲a̲t̲i̲o̲n̲*̲}̲
+    D=2\sum_{i…'>\begin{equation*}
+    D=2\sum_{i=1}^N\left[y_i\log\left(\frac{y_i}{\hat{y}_i}\right)+(n_i-y_i)\log\left(\frac{n_i-y_i}{n_i-\hat{y}_i}\right)\right].
+\end{equation*}
+</p>
+<p>这个偏差具有形式</p>
+<p class='katex-block katex-error' title='ParseError: KaTeX parse error: No such environment: equation* at position 7: \begin{̲e̲q̲u̲a̲t̲i̲o̲n̲*̲}̲
+    D=2\sum o\…'>\begin{equation*}
+    D=2\sum o\log\frac{o}{e},
+\end{equation*}
+</p>
+<p>其中 $ o$ 表示实际的观测值，在二项模型设定下包括了所有的“成功”次数 $ y_i$ 和“失败”次数 $ n_i-y_i$，而 $ e$ 表示对应估计得到的期望频率或拟合值. 由于 $ D$ 的表达式没有任何冗余参数，因此其可直接用于假设检验，并且我们有渐近分布（其适用于样本量比较大的情形，如果样本量少的话需要使用其他方法进行检验）</p>
+<p class='katex-block katex-error' title='ParseError: KaTeX parse error: No such environment: equation* at position 7: \begin{̲e̲q̲u̲a̲t̲i̲o̲n̲*̲}̲
+    D\sim\chi^…'>\begin{equation*}
+    D\sim\chi^2(N-p).
+\end{equation*}
+</p>
+<p>如果我们不使用极大似然估计转而最小化加权平方损失</p>
+<p class='katex-block katex-error' title='ParseError: KaTeX parse error: No such environment: equation* at position 7: \begin{̲e̲q̲u̲a̲t̲i̲o̲n̲*̲}̲
+    S_w=\sum_{…'>\begin{equation*}
+    S_w=\sum_{i=1}^N\frac{(y_i-n_i\pi_i)^2}{n_i\pi_i(1-\pi_i)}
+\end{equation*}
+</p>
+<p>其是对 $ Y_i$ 进行标准化后的结果，这就等价于最小化 <strong>Pearson 卡方统计量</strong></p>
+<p class='katex-block katex-error' title='ParseError: KaTeX parse error: No such environment: equation* at position 7: \begin{̲e̲q̲u̲a̲t̲i̲o̲n̲*̲}̲
+    X^2=\sum\f…'>\begin{equation*}
+    X^2=\sum\frac{(o-e)^2}{e}.
+\end{equation*}
+</p>
+<p>其中 $ o$ 是观测值而 $ e$ 是拟合后得到的期望频数，求和是对 $ 2\times N$ 的列联表所有元素进行的. 因为我们有</p>
+<p class='katex-block katex-error' title='ParseError: KaTeX parse error: No such environment: align* at position 7: \begin{̲a̲l̲i̲g̲n̲*̲}̲
+    X^2&amp;=\sum_…'>\begin{align*}
+    X^2&amp;=\sum_{i=1}^N\frac{(y_i-n_i\pi_i)^2}{n_i\pi_i}+\sum_{i=1}^N\frac{[(n_i-y_i)-n_i(1-\pi_i)]^2}{n_i(1-\pi_i)}\\
+    &amp;=\sum_{i=1}^N\frac{(y_i-n_i\pi_i)^2}{n_i\pi_i (1-{\pi}_i)}(1-\pi_i+\pi_i)=S_w.
+\end{align*}
+</p>
+<p>将估计值 $ \hat{\pi}_i$ 代入就可以得到可计算的卡方统计量. 而这个卡方统计量和我们上一小节导出的偏差统计量是渐近等价的. 利用函数 $ h(s)=s\log(s/t)$ 在 $ s=t$ 处的 Taylor 展开</p>
+<p class='katex-block katex-error' title='ParseError: KaTeX parse error: No such environment: equation* at position 7: \begin{̲e̲q̲u̲a̲t̲i̲o̲n̲*̲}̲
+    s\log\frac…'>\begin{equation*}
+    s\log\frac{s}{t}=(s-t)+\frac{1}{2}\frac{(s-t)^2}{t}+\cdots,
+\end{equation*}
+</p>
+<p>我们有</p>
+<p class='katex-block katex-error' title='ParseError: KaTeX parse error: No such environment: align* at position 7: \begin{̲a̲l̲i̲g̲n̲*̲}̲
+    D&amp;=2\sum_{…'>\begin{align*}
+    D&amp;=2\sum_{i=1}^N\lbrace(y_i-n_i\hat{\pi}_i)+\frac{1}{2}\frac{(y_i-n_i\hat{\pi}_i)^2}{n_i\hat{\pi}_i}+[(n_i-y_i)-n_i(1-\hat{\pi}_i)]\\
+    &amp;+\frac{1}{2}\frac{[(n_i-y_i)-n_i(1-\hat{\pi}_i)]^2}{n_i(1-\hat{\pi}_i)}+\cdots\rbrace\\
+    &amp;\simeq\sum_{i=1}^N\frac{(y_i-n_i\hat{\pi}_i)^2}{n_i\hat{\pi}_i(1-\hat{\pi}_i)}=X^2.
+\end{align*}
+</p>
+<p>因此根据偏差的渐近分布我们近似地也有 $ X^2\sim\chi^2(N-p)$. 两个统计量之间的选取主要看对卡方分布近似的充分程度. 有研究表明选用卡方统计量的效果比偏差更好，因为偏差更容易受到实际频数小的样本的影响，但如果期望频数太小，那么两个统计量由于某些项中分子很小，因此近似效果都可能不好.<br />
+特别地，如果我们是针对每个个体都进行概率建模，也即二项分布退化成博努利分布，这时两个统计量的效果都不理想. 为了应对这种情况，<strong>Hosmer 和 Lemeshow</strong> 创造了一种方法用于全部为个体观测的检验，<strong>其想法是使用预测概率对所有的观测个体进行分组，并记类别数或组数为 $ g$</strong>. 一般来说会分为 $ 10$ 组，并近似保证每组里面的观测基本相等. 统计每组中“成功”和“失败”的个数，然后我们就可以使用 Pearson 卡方统计量来对这个 $ 2\times g$ 的列联表进行拟合优度检验. 而这个统计量一般称为 <strong>Hosmer-Lemeshow 统计量</strong>，用 $ X^2_{HL}$ 来表示. 通过模拟实验得到其渐近分布大致为 $ \chi^2(g-2)$.</p>
+<h4 id="一些模型选择与评价的指标"><a class="markdownIt-Anchor" href="#一些模型选择与评价的指标"></a> 一些模型选择与评价的指标</h4>
+<p>基于似然函数值，还有很多衍生的对模型拟合好坏以及模型选择进行指导的统计量或准则.<br />
+如果我们不使用偏差来作为模型拟合优度的评价，有时会使用约简模型和最小模型进行比较，其中最小模型只有一个常数参数，其估计为 $ \hat{\pi}=(\sum y_i)/(\sum n_i)$，即整体平均，其在每组上都是一样的. 那么类似于偏差我们可以定义<strong>似然比卡方统计量</strong></p>
+<p class='katex-block katex-error' title='ParseError: KaTeX parse error: No such environment: equation* at position 7: \begin{̲e̲q̲u̲a̲t̲i̲o̲n̲*̲}̲
+    C=2[\ell(\…'>\begin{equation*}
+    C=2[\ell(\hat{\boldsymbol{\pi}};\boldsymbol{y})-\ell(\tilde{\boldsymbol{\pi}};\boldsymbol{y})]=2\sum_{i=1}^N\left[y_i\log\left(\frac{\hat{y}_i}{n_i\tilde{\pi}}\right)+(n_i-y_i)\log\left(\frac{n_i-\hat{y}_i}{n_i(1-\tilde{\pi})}\right)\right].
+\end{equation*}
+</p>
+<p>其中 $ \tilde{\boldsymbol{\pi}}=\tilde{\pi}\boldsymbol{1}$， $ \hat{\boldsymbol{\pi}},\hat{y}_i$ 是我们考察的模型拟合得到的概率及期望频数. 在原假设（注意这里最小模型才是原假设！）成立的情况下，近似有 $ C\sim\chi^2(p-1)$，否则其服从非中心分布. 如果原假设成立，那么我们可以得到一个相当简约的模型.<br />
+类似于线性回归中定义的决定系数 $ R^2$，我们可以定义</p>
+<p class='katex-block katex-error' title='ParseError: KaTeX parse error: No such environment: equation* at position 7: \begin{̲e̲q̲u̲a̲t̲i̲o̲n̲*̲}̲
+    \text{pseu…'>\begin{equation*}
+    \text{pseudo }R^2=\frac{\ell(\tilde{\boldsymbol{\pi}};\boldsymbol{y})-\ell(\hat{\boldsymbol{\pi}};\boldsymbol{y})}{\ell(\tilde{\boldsymbol{\pi}};\boldsymbol{y})}.
+\end{equation*}
+</p>
+<p>注意由于对数似然值一定是负的，所以伪 $ R^2$ 实际上是正的，其值越大说明添加参数得到的模型对数据的拟合能力越强. <strong>值得注意的是，即使模型拟合得很好，伪 $ R^2$ 仍可能非常小，因为其是对个体变量的可预测性的度量而非对所有组别事件发生几率的度量.</strong><br />
+还有两个准则，AIC 和 BIC 算是统计学中的常客了，在本人时间序列分析的博客中已经有过说明，这里就不再赘述了. 不过在 <code>Stata</code> 软件里面计算值和定义有区别，在 <code>R</code> 中的计算是按照原始定义进行.</p>
+<h4 id="残差及模型诊断"><a class="markdownIt-Anchor" href="#残差及模型诊断"></a> 残差及模型诊断</h4>
+<p>对于逻辑回归，对应于拟合优度统计量 $ D$ 和 $ X^2$ 有两种形式的残差. 假设有 $ m$ 种不同的协变量模式（<strong>即根据解释变量取值完全相同的分为一组，并且统计所有组别个数</strong>），对应于 Pearson 卡方统计量的残差是</p>
+<p class='katex-block katex-error' title='ParseError: KaTeX parse error: No such environment: equation* at position 7: \begin{̲e̲q̲u̲a̲t̲i̲o̲n̲*̲}̲
+    X_k=\frac{…'>\begin{equation*}
+    X_k=\frac{y_k-n_k\hat{\pi}_k}{\sqrt{n_k\hat{\pi}_k(1-\hat{\pi}_k)}},\quad k=1,\cdots,m.
+\end{equation*}
+</p>
+<p>并且我们有 $ \sum_{k=1}^mX_k^2=X^2$ 为总体的 Pearson 卡方统计量. 而<strong>标准化 Pearson 残差</strong>定义为</p>
+<p class='katex-block katex-error' title='ParseError: KaTeX parse error: No such environment: equation* at position 7: \begin{̲e̲q̲u̲a̲t̲i̲o̲n̲*̲}̲
+    r_{Pk}=\fr…'>\begin{equation*}
+    r_{Pk}=\frac{X_k}{\sqrt{1-h_k}},
+\end{equation*}
+</p>
+<p>其中 $ h_k$ 是由设计矩阵构成的帽子矩阵 $  \boldsymbol{H}= \boldsymbol{X}( \boldsymbol{X}' \boldsymbol{X})^{-1} \boldsymbol{X}'$ 的第 $ k$ 个对角元，称为杠杆值. 对应于偏差的残差我们有类似的定义</p>
+<p class='katex-block katex-error' title='ParseError: KaTeX parse error: No such environment: equation* at position 7: \begin{̲e̲q̲u̲a̲t̲i̲o̲n̲*̲}̲
+     d_k = \te…'>\begin{equation*}
+     d_k = \text{sign}(y_k - n_k\hat{\pi}_k) \left\{ 2\left[ y_k\log\left(\frac{y_k}{n_k\hat{\pi}_k}\right) + (n_k-y_k)\log\left(\frac{n_k-y_k}{n_k-n_k\hat{\pi}_k}\right) \right] \right\}^{1/2},
+\end{equation*}
+</p>
+<p>并且我们也有 $ \sum_{k=1}^md_k^2=D$. 标准化偏差残差定义为</p>
+<p class='katex-block katex-error' title='ParseError: KaTeX parse error: No such environment: equation* at position 7: \begin{̲e̲q̲u̲a̲t̲i̲o̲n̲*̲}̲
+    r_{Dk}=\fr…'>\begin{equation*}
+    r_{Dk}=\frac{d_k}{1-h_k}.
+\end{equation*}
+</p>
+<p>一般我们作残差图来检查模型拟合的充分性，而且需要对每个连续型协变量为横轴作图检验线性性假设是否合理，当然也可以和没有包括进模型的但已知的协变量作图. 标准化残差在每一协变量模式对应的观测数不太小时近似服从标准正态分布，因此还可以使用 Q-Q 图来检验拟合是否合理. 如果数据是 $ 0-1$ 变量取值的，或者有某些组别观测数太少的情况，那么残差分析就不适用，需要使用其他手段.<br />
+另外一个对模型诊断的方式是检查连接函数. Aranda-Ordaz 提出了一族连接函数</p>
+<p class='katex-block katex-error' title='ParseError: KaTeX parse error: No such environment: equation* at position 7: \begin{̲e̲q̲u̲a̲t̲i̲o̲n̲*̲}̲
+    g(\pi,\alp…'>\begin{equation*}
+    g(\pi,\alpha)=\log\left[\frac{(1-\pi)^{-\alpha}-1}{\alpha}\right],
+\end{equation*}
+</p>
+<p>当 $ \alpha=1$ 时是 logit 连接，当 $ \alpha\to 0$ 时是互补对数对数连接. 最优 $ \alpha$ 的选取可以通过数据获得.<br />
+在评估模型拟合充分性的时候会遇到的另一个问题是<strong>过离散（overdispersion）</strong>，即观测数据方差远大于二项分布的方差，即 Pearson 卡方统计量或偏差相当大，远超理论期望值 $ N-p$. 这种情况产生的原因可能是模型识别不够充分（解释变量的忽略、连接函数不正确等等）或者数据的结构可能更加复杂. 解决这个问题的一个方法是增加一个参数 $ \phi$ 使得 $ \text{Var}(Y_i)=n_i\pi_i(1-\pi_i)\phi$. 过离散产生的原因还可能是因为同组个体的观测不独立，有效观测数小于实际观测数，从而导致方差偏大，这里不再详细展开.</p>
+<h3 id="多分类变量的名义逻辑回归与有序逻辑回归"><a class="markdownIt-Anchor" href="#多分类变量的名义逻辑回归与有序逻辑回归"></a> 多分类变量的名义逻辑回归与有序逻辑回归</h3>
+<p>如果我们现在的响应变量是分类变量，但是其类别多于两类，记为 $ J$，广义线性模型有两条处理路线：</p>
+<ol>
+<li>名义/有序逻辑回归：明确区分一个分类变量是响应变量，其余是解释变量（例如前瞻性研究）。优点是优势比（Odds Ratio）非常容易解释，适合没有复杂交互项的情况.</li>
+<li>对数线性模型：所有分类变量地位平等，直接把列联表每个格子的频数当成泊松响应变量（例如横断面调查），擅长检验高阶复杂交互作用，但参数估计难以解释.</li>
+</ol>
+<p><strong>注</strong> 我们还没有定义优势比. 首先定义<strong>优势（odds）</strong>，假设一个事件发生的概率是 $ \pi$，那么定义其优势为</p>
+<p class='katex-block katex-error' title='ParseError: KaTeX parse error: No such environment: equation* at position 7: \begin{̲e̲q̲u̲a̲t̲i̲o̲n̲*̲}̲
+    O=\frac{\p…'>\begin{equation*}
+    O=\frac{\pi}{1-\pi}.
+\end{equation*}
+</p>
+<p>意义是事件发生和不发生两者可能性的相对大小. 优势比就是用来比较两个事件的发生与否可能性的大小的，对于事件 $ 1$ 和事件 $ 2$，优势比就是 $ O_1/O_2$. 其值大意味着事件 $ 1$ 比事件 $ 2$ 发生的几率来得更大.<br />
+为了建立多分类的模型，首先我们回顾多项分布. 假设一个随机变量 $ Y$，其有 $ J$ 个类别，令 $ \pi_1,\cdots,\pi_J$ 表示属于对应类别的概率，并且满足 $ \pi_1+\pi_2+\cdots+\pi_J=1$. 如果我们对 $ Y$ 有 $ n$ 次独立的观测，并且记属于类别 $ i$ 的观测数目为 $ y_i$，那么可以定义向量</p>
+<p class='katex-block katex-error' title='ParseError: KaTeX parse error: No such environment: equation* at position 7: \begin{̲e̲q̲u̲a̲t̲i̲o̲n̲*̲}̲
+     \boldsymb…'>\begin{equation*}
+     \boldsymbol{y}=(y_1,y_2,\cdots,y_J),\quad\sum_{j=1}^Jy_j=n,
+\end{equation*}
+</p>
+<p>多项分布的概率质量函数就是</p>
+<p class='katex-block katex-error' title='ParseError: KaTeX parse error: No such environment: equation* at position 7: \begin{̲e̲q̲u̲a̲t̲i̲o̲n̲*̲}̲
+    f( \boldsy…'>\begin{equation*}
+    f( \boldsymbol{y}|n)=\frac{n!}{y_1!y_2!\cdots y_J!}\pi_1^{y_1}\pi_2^{y_2}\cdots\pi_J^{y_J}.
+\end{equation*}
+</p>
+<p>对于只有两个类别的情形，其就是二项分布. 可以证明多项分布的边际分布是二项分布，且满足 $ \mathbb{E}[Y_j]=n\pi_j,\text{Var}(Y_j)=n\pi_j(1-\pi_j),\text{Cov}(Y_j,Y_k)=-n\pi_j\pi_k$. 多项分布本身不属于指数族的范畴，但是其和泊松分布的联系确保了使用广义线性模型是合适的. 假设 $ Y_1,\cdots,Y_J$ 是独立的泊松随机变量且 $ Y_j\sim\text{Poisson}(\lambda_j)$，由泊松分布可加性知其和 $ N=Y_1+\cdots+Y_J\sim\text{Poisson}(\lambda_1+\cdots+\lambda_J):=\text{Poisson}(\lambda)$. 于是我们知道条件概率</p>
+<p class='katex-block katex-error' title='ParseError: KaTeX parse error: No such environment: equation* at position 7: \begin{̲e̲q̲u̲a̲t̲i̲o̲n̲*̲}̲
+    f( \boldsy…'>\begin{equation*}
+    f( \boldsymbol{y}|N)=\left.\left[\prod_{j=1}^J\frac{\lambda_j^{y_j}\mathrm{e}^{-\lambda_j}}{y_j!}\right]\right/\frac{\lambda^{N}\mathrm{e}^{-\lambda}}{N!}=\left(\frac{\lambda_1}{\lambda}\right)^{y_1}\cdots\left(\frac{\lambda_J}{\lambda}\right)^{y_J}\frac{N!}{y_1!\cdots y_J!}.
+\end{equation*}
+</p>
+<p>记 $ \pi_j=\lambda_j/\lambda$，那么不难看出这个条件概率的分布就是多项分布.<br />
+接下来我们就可以正式进入建模环节了.</p>
+<h4 id="名义逻辑回归"><a class="markdownIt-Anchor" href="#名义逻辑回归"></a> 名义逻辑回归</h4>
+<p><strong>名义逻辑回归（nominal logistic regression）</strong> 的使用场景是响应变量的类别不区分先后顺序，我们采用某一个类别作为<strong>参照类别（reference category）</strong>. 我们不妨假设就是第一个类，于是对于其他类我们可以定义<strong>逻辑方程</strong>为</p>
+<p class='katex-block katex-error' title='ParseError: KaTeX parse error: No such environment: equation* at position 7: \begin{̲e̲q̲u̲a̲t̲i̲o̲n̲*̲}̲
+    \text{logi…'>\begin{equation*}
+    \text{logit}(\pi_j)=\log\left(\frac{\pi_j}{\pi_1}\right)= \boldsymbol{x}_j&#039; \boldsymbol{\beta}_j,\quad j=2,\cdots,J.
+\end{equation*}
+</p>
+<p>从而我们得到了 $ J-1$ 个逻辑方程，并且可以用于估计参数. 如果我们估计出了参数，注意从逻辑方程本身以及概率和为 $ 1$ 我们可以得到</p>
+<p class='katex-block katex-error' title='ParseError: KaTeX parse error: No such environment: equation* at position 7: \begin{̲e̲q̲u̲a̲t̲i̲o̲n̲*̲}̲
+    \hat{\pi}_…'>\begin{equation*}
+    \hat{\pi}_j=\hat{\pi}_1\exp( \boldsymbol{x}_j&#039;\hat{ \boldsymbol{\beta}}_j)\Rightarrow\hat{\pi}_1=\frac{1}{1+\sum_{j=2}^J\exp( \boldsymbol{x}_j&#039;\hat{ \boldsymbol{\beta}}_j)},\hat{\pi}_j=\frac{\exp( \boldsymbol{x}_j&#039;\hat{ \boldsymbol{\beta}}_j)}{1+\sum_{j=2}^J\exp( \boldsymbol{x}_j&#039;\hat{ \boldsymbol{\beta}}_j)}.
+\end{equation*}
+</p>
+<p>得到模型后，我们也可以像二分类情形一样得到对应的拟合优度统计量、残差以及信息准则，偏差和 Pearson 卡方统计量近似服从 $ \chi^2(N-p)$，而似然比卡方统计量近似服从 $ \chi^2(p-(J-1))$，因为最小模型每个逻辑方程都有一个截距项参数，这里 $ p$ 均指模型中包含的参数个数.</p>
+<div class="note warning no-icon flat"><p>这里有个细节需要注意. <strong>在定义逻辑方程时，第 $ j$ 个方程用的协变量我们写成 $  \boldsymbol{x}_j$ 而非直接的 $  \boldsymbol{x}$，这是因为多分类逻辑回归对每一类并不要求使用同一套协变量，对不同类我们可以选择不同协变量使用，因为不同类别之间系数互不影响</strong>. 以交通出行方式为例，假设实验考查了人群到市中心的出行方式，共有步行、公交、地铁三类，并分别记录了对应需要的用时，这时候对于不同的类别，就应该选用不同的用时变量. 如果我们使用同一套协变量，这时候待估计参数（算上截距项）总共就有 $ (p+1)(J-1)$ 个. 这种情况更为常见.</p>
+</div>
+<h4 id="有序逻辑回归"><a class="markdownIt-Anchor" href="#有序逻辑回归"></a> 有序逻辑回归</h4>
+<p>如果不同的类之间有明显的自然顺序，那么这个因素也可以用于建模的考虑. 在市场调查、观点投票、心理学等领域有序响应变量是很常见的. 在某些特定场景下可能存在一个连续潜变量 $ z$，其值域可以被从小到大由 $ J-1$ 个切点 $ C_1&lt;\cdots&lt;C_{J-1}$ 切成对应的 $ J$ 个类别，并且相应地就可以对应的类别的概率 $ \pi_1,\cdots,\pi_J$. 此时不同的类别就可以被视为对潜变量的粗略测量. 虽然并不是所有的有序变量都能这样操作，因为可能有多个因素来决定最后的类别，但是这个想法有助于我们理解模型的结果.<br />
+针对有序变量有几种常用的模型. 首先是<strong>累积逻辑模型（cumulative logit model）</strong>，令第 $ j$ 类的累积优势为</p>
+<p class='katex-block katex-error' title='ParseError: KaTeX parse error: No such environment: equation* at position 7: \begin{̲e̲q̲u̲a̲t̲i̲o̲n̲*̲}̲
+    \frac{\mat…'>\begin{equation*}
+    \frac{\mathbb{P}(z\le C_j)}{\mathbb{P}(z&gt;C_j)}=\frac{\pi_1+\cdots+\pi_j}{\pi_{j+1}+\cdots+\pi_J},
+\end{equation*}
+</p>
+<p>那么累积逻辑模型就是</p>
+<p class='katex-block katex-error' title='ParseError: KaTeX parse error: No such environment: equation* at position 7: \begin{̲e̲q̲u̲a̲t̲i̲o̲n̲*̲}̲
+    \log\frac{…'>\begin{equation*}
+    \log\frac{\pi_1+\cdots+\pi_j}{\pi_{j+1}+\cdots+\pi_J}= \boldsymbol{x}_j&#039; \boldsymbol{\beta}_j.
+\end{equation*}
+</p>
+<p>第二个模型是<strong>比例优势模型（proportional odds model）</strong>. 假设线性预测 $  \boldsymbol{x}_j' \boldsymbol{\beta}_j$ 的截距项 $ \beta_{0j}$ 依赖于类别 $ j$，但是其他的解释变量不依赖于 $ j$，即共用同一套斜率系数，那么我们就得到了比例优势模型</p>
+<p class='katex-block katex-error' title='ParseError: KaTeX parse error: No such environment: equation* at position 7: \begin{̲e̲q̲u̲a̲t̲i̲o̲n̲*̲}̲
+    \log\frac{…'>\begin{equation*}
+    \log\frac{\pi_1+\cdots+\pi_j}{\pi_{j+1}+\cdots+\pi_J}=\beta_{0j}+\beta_1x_1+\cdots+\beta_{p-1}x_{p-1},\quad j=1,\cdots,J-1.
+\end{equation*}
+</p>
+<p>从上面的方程就可以看到比例优势模型总共只有 $ (J-1)+p$ 个参数，因此是相当简约的，其参数个数远少于名义逻辑回归. 比例优势模型有两个优点. 第一个优点是<strong>可合并性（collapsibility）</strong>. 如果将相邻的类别进行合并，再重新建模，那么对斜率项的参数估计将保持不变，仅截距项会发生变动；第二个优点是反转不变性，即如果把类别排序完全倒过来，那么所有参数估计的绝对值不会发生改变，仅仅是正负号发生反转.</p>
+<div class="note info no-icon flat"><p>从容忍度分布的视角看，如果对有序观测我们定义累积概率 $ \gamma_{ij}=\mathbb{P}(Y_i\le j)=\pi_{i1}+\cdots+\pi_{ij}(\pi_{ij}=\mathbb{P}(Y_i=j))$，对应于显变量 $ Y_i$ 的潜变量为 $ Y_i^{\ast}$，满足</p>
+<p class='katex-block katex-error' title='ParseError: KaTeX parse error: No such environment: equation* at position 7: \begin{̲e̲q̲u̲a̲t̲i̲o̲n̲*̲}̲
+    Y_i=\begin…'>\begin{equation*}
+    Y_i=\begin{cases}
+        1, &amp; Y_i^{\ast}&lt;\theta_1\\
+        2, &amp; \theta_1\le Y_i^{\ast}&lt;\theta_2\\
+        \cdots\\
+        J,&amp;\theta_{J-1}\le Y_i^{\ast}
+    \end{cases}
+\end{equation*}
+</p>
+<p>其中 $ \theta_j$ 是用于对潜变量切分的阈值. 我们采用不同的累积连接模型</p>
+<p class='katex-block katex-error' title='ParseError: KaTeX parse error: No such environment: equation* at position 7: \begin{̲e̲q̲u̲a̲t̲i̲o̲n̲*̲}̲
+    g(\gamma_{…'>\begin{equation*}
+    g(\gamma_{ij})=\theta_j+ \boldsymbol{x}_i&#039; \boldsymbol{\beta}
+\end{equation*}
+</p>
+<p>并假设潜变量具有形式</p>
+<p class='katex-block katex-error' title='ParseError: KaTeX parse error: No such environment: equation* at position 7: \begin{̲e̲q̲u̲a̲t̲i̲o̲n̲*̲}̲
+    Y_i^{\ast}…'>\begin{equation*}
+    Y_i^{\ast}= \boldsymbol{x}_i&#039; \boldsymbol{\beta}^{\ast}+\varepsilon_i,
+\end{equation*}
+</p>
+<p>其中误差项有分布 $ F$. 那么累积概率实际上可以由下式给出：</p>
+<p class='katex-block katex-error' title='ParseError: KaTeX parse error: No such environment: equation* at position 7: \begin{̲e̲q̲u̲a̲t̲i̲o̲n̲*̲}̲
+    \gamma_{ij…'>\begin{equation*}
+    \gamma_{ij}=\mathbb{P}(Y_i^{\ast}&lt;\theta_j)=\mathbb{P}(\varepsilon_i&lt;\theta_j- \boldsymbol{x}_i&#039; \boldsymbol{\beta}^{\ast})=F(\theta_j- \boldsymbol{x}_i&#039; \boldsymbol{\beta}^{\ast}).
+\end{equation*}
+</p>
+<p>因此</p>
+<p class='katex-block katex-error' title='ParseError: KaTeX parse error: No such environment: equation* at position 7: \begin{̲e̲q̲u̲a̲t̲i̲o̲n̲*̲}̲
+    g(\gamma_{…'>\begin{equation*}
+    g(\gamma_{ij})\equiv F^{-1}(\gamma_{ij})=\theta_j+ \boldsymbol{x}_i&#039; \boldsymbol{\beta}.\quad( \boldsymbol{\beta}=- \boldsymbol{\beta}^{\ast})
+\end{equation*}
+</p>
+<p>当我们选用 logit 函数作为连接函数时，得到的模型正好就是前面提到的比例优势模型； 如果使用标准正态分布的反函数 $ \Phi^{-1}$ 作为连接函数，得到的模型称为<strong>有序 probit 模型</strong>；如果采用互补对数对数函数，那么对应的模型称为<strong>比例风险模型（proportional hazard model），其和生存分析有紧密联系</strong>. 从连接函数的角度来看，比例优势模型就是对常规二分类逻辑回归模型的直接推广.</p>
+</div>
+<p>另外两个模型，一个是<strong>邻接类别逻辑模型（adjacent categories logit model）</strong>，即假设</p>
+<p class='katex-block katex-error' title='ParseError: KaTeX parse error: No such environment: equation* at position 7: \begin{̲e̲q̲u̲a̲t̲i̲o̲n̲*̲}̲
+    \log\left(…'>\begin{equation*}
+    \log\left(\frac{\pi_j}{\pi_{j+1}}\right)= \boldsymbol{x}_j&#039; \boldsymbol{\beta}_j.
+\end{equation*}
+</p>
+<p>同样地我们可以假设使用了同一套斜率参数来对模型进行简化. 另一个是<strong>连续比率逻辑模型（continuous ratio logit model）</strong>，即假设</p>
+<p class='katex-block katex-error' title='ParseError: KaTeX parse error: No such environment: equation* at position 7: \begin{̲e̲q̲u̲a̲t̲i̲o̲n̲*̲}̲
+    \log\left(…'>\begin{equation*}
+    \log\left(\frac{\pi_j}{\pi_{j+1}+\cdots+\pi_J}\right)= \boldsymbol{x}_j&#039; \boldsymbol{\beta}_j.
+\end{equation*}
+</p>
+<p>这两个在用于某些特定的类别间优势解释的时候会比较有用处.</p>
+<div class="note warning no-icon flat"><p>在对模型做检验的时候，<strong>一定要注意必须保证一个模型嵌套（nested）在另一个模型中，否则不能使用讲到的检验手段！</strong> 对于累积逻辑模型和比例优势模型我们可以建立假设检验，只要我们都使用全部协变量，那么比例优势模型实际可以看作累积优势模型的一个特例，从而能将两者的参数数目直接相减. 如果建立多个模型但在不同模型中使用了不同的协变量（即使用不同模型协变量的集合的对称差非空），此时就不能使用常规的假设检验方法，而需要使用偏差、 AIC 及 BIC 准则等更加通用的工具来选择模型.</p>
+</div>
+<h3 id="泊松回归与对数线性模型"><a class="markdownIt-Anchor" href="#泊松回归与对数线性模型"></a> 泊松回归与对数线性模型</h3>
+<p>泊松分布一般用于描述计数数据，或者说用来描述在某一时刻一个事件发生的次数. 我们知道一个服从泊松分布的随机变量 $ Y$ 的概率质量函数是</p>
+<p class='katex-block katex-error' title='ParseError: KaTeX parse error: No such environment: equation* at position 7: \begin{̲e̲q̲u̲a̲t̲i̲o̲n̲*̲}̲
+    f(y)=\frac…'>\begin{equation*}
+    f(y)=\frac{\mu^y\mathrm{e}^{-\mu}}{y!},\quad y=0,1,\cdots,
+\end{equation*}
+</p>
+<p>并且满足 $ \mathbb{E}[Y]=\text{Var}(Y)=\mu$.  一般来说 $ \mu$ 被视为一种速率，比如说每 $ 100$ 名进入商店的顾客中购买了某一款产品的平均人数。 而在特定场景下的术语里这个速率还被称为一个单位内的<strong>暴露量（exposure）</strong>，还是以商店顾客为例子，顾客在进入商店后被“暴露”在购买（实验指定的）商品的机会当中. 解释变量对响应变量的影响就是通过速率 $ \mu$ 进行建模的，主要涉及两种情况下的建模：</p>
+<ol>
+<li><strong>泊松回归（Poisson regression）</strong>：<br />
+不同组别具有不同的暴露量 $ n_i$（如人年数、投保车辆数、行驶里程），我们需要把暴露量纳入模型来刻画“事件发生率”.其余解释变量既可以是连续的，也可以是分类的.</li>
+<li><strong>对数线性模型（Log-linear model）</strong>：<br />
+暴露量恒定（或无关紧要），所有变量都是分类变量，数据汇总成<strong>列联表（Contingency table）</strong>.此时每个单元格的频数 $ Y$ 是响应变量，所有用来交叉分类的变量在模型中地位平等，都被当作解释变量.</li>
+</ol>
+<h4 id="泊松回归"><a class="markdownIt-Anchor" href="#泊松回归"></a> 泊松回归</h4>
+<p>设 $ Y_1,\cdots,Y_N$ 是相互独立的泊松随机变量，且 $ Y_i$ 表示第 $ i$ 个协变量模式在 $ n_i$ 大小的暴露量下观测到的事件发生数，那么</p>
+<p class='katex-block katex-error' title='ParseError: KaTeX parse error: No such environment: equation* at position 7: \begin{̲e̲q̲u̲a̲t̲i̲o̲n̲*̲}̲
+    \mathbb{E}…'>\begin{equation*}
+    \mathbb{E}[Y_i]=\mu_i=n_i\theta_i,\quad Y_i\sim\text{Poisson}(\mu_i).
+\end{equation*}
+</p>
+<p>而 $ \theta_i$ 和解释变量的联系一般用指数函数建模以保证其非负，即 $  \theta_i=\mathrm{e}^{\bm{x}_i'\bm{\beta}}$，因此我们可以选取对数函数作为连接函数，得到</p>
+<p class='katex-block katex-error' title='ParseError: KaTeX parse error: No such environment: equation* at position 7: \begin{̲e̲q̲u̲a̲t̲i̲o̲n̲*̲}̲
+    \log\mu_i=…'>\begin{equation*}
+    \log\mu_i=\log n_i+\bm{x}_i&#039;\bm{\beta}.
+\end{equation*}
+</p>
+<p>这就是泊松回归的模型. 这和常规的线性项不太一样，因为其包括了 $ \log n_i$，其被称为<strong>偏移量（offset）</strong>，这是一个已知的常数并内嵌在了模型中. 容易知道样本的对数似然函数为</p>
+<p class='katex-block katex-error' title='ParseError: KaTeX parse error: No such environment: equation* at position 7: \begin{̲e̲q̲u̲a̲t̲i̲o̲n̲*̲}̲
+    \ell(\bm{\…'>\begin{equation*}
+    \ell(\bm{\beta};\bm{y})=\sum_{i=1}^N\left[y_i\bm{x}_i&#039;\bm{\beta}+y_i\log(n_i)-n_i\exp(\bm{x}_i&#039;\bm{\beta})-\log(y_i!)\right],
+\end{equation*}
+</p>
+<p>从而可以得到得分方程为</p>
+<p class='katex-block katex-error' title='ParseError: KaTeX parse error: No such environment: equation* at position 7: \begin{̲e̲q̲u̲a̲t̲i̲o̲n̲*̲}̲
+    \bm{U}=\fr…'>\begin{equation*}
+    \bm{U}=\frac{\partial\ell}{\partial\bm{\beta}}=\sum_{i=1}^N[y_i-n_i\exp(\bm{x}_i&#039;\bm{\beta})]\bm{x}_i=\bm{0}.
+\end{equation*}
+</p>
+<p>而 Fisher 得分算法中对角阵的元素为 $ w_{ii}=\text{Var}(Y_i)\gamma_i^2=1/\mu_i$，从而不难得到参数估计求解的算法.<br />
+对于模型的拟合优度检验，偏差统计量为</p>
+<p class='katex-block katex-error' title='ParseError: KaTeX parse error: No such environment: equation* at position 7: \begin{̲e̲q̲u̲a̲t̲i̲o̲n̲*̲}̲
+    D=2\sum_{i…'>\begin{equation*}
+    D=2\sum_{i=1}^N\left[y_i\log\left(\frac{y_i}{\hat{\mu}_i}\right)-(y_i-\hat{\mu}_i)\right],
+\end{equation*}
+</p>
+<p>Pearson 卡方统计量为</p>
+<p class='katex-block katex-error' title='ParseError: KaTeX parse error: No such environment: equation* at position 7: \begin{̲e̲q̲u̲a̲t̲i̲o̲n̲*̲}̲
+    X^2=\sum_{…'>\begin{equation*}
+    X^2=\sum_{i=1}^N\frac{(y_i-\hat{\mu}_i)^2}{\hat{\mu}_i}.
+\end{equation*}
+</p>
+<p>如果模型包含截距项，那么从第一个得分统计量得到 $ \sum_{i=1}^N(y_i-\hat{\mu}_i)=0$，这时候偏差统计量和卡方统计量就渐近等价，两者均近似服从 $ \chi^2(N-p)$. 其他统计量或准则这里就不再赘述了.</p>
+<h4 id="对数线性模型"><a class="markdownIt-Anchor" href="#对数线性模型"></a> 对数线性模型</h4>
+<p>对于列联表类型的数据，我们选用什么样的概率模型取决于数据是怎么抽样收集的.</p>
+<p><strong>泊松模型</strong></p>
+<p>如果对响应 $ Y_i$ 没有任何限制，那么就可以视为独立的响应变量，并且有联合分布</p>
+<p class='katex-block katex-error' title='ParseError: KaTeX parse error: No such environment: equation* at position 7: \begin{̲e̲q̲u̲a̲t̲i̲o̲n̲*̲}̲
+    f(\bm{y};\…'>\begin{equation*}
+    f(\bm{y};\bm{\mu})=\prod_{i=1}^N\mu_i^{y_i}\mathrm{e}^{-\mu_i}/y_i!.
+\end{equation*}
+</p>
+<p>如果我们将 $ N$ 也视为泊松随机变量，那么其为响应间的独立性提供了依据. 因为概率论中有一个定理，如果 $ N\sim\text{Poisson}(\mu),N_1|N\sim b(N,p_1)$，那么有 $ N_1\sim\text{Poisson}(p_1\mu),N-N_1\sim\text{Poisson}((1-p_1)\mu)$，而且两者相互独立. 因此我们可以对泊松流进行分解，变成若干小的随机变量.</p>
+<p><strong>多项分布模型</strong></p>
+<p>如果唯一的限制是所有的观测之和为 $ n$，那么我们可以使用<strong>多项分布模型</strong></p>
+<p class='katex-block katex-error' title='ParseError: KaTeX parse error: No such environment: equation* at position 7: \begin{̲e̲q̲u̲a̲t̲i̲o̲n̲*̲}̲
+    f(\bm{y};\…'>\begin{equation*}
+    f(\bm{y};\bm{\mu}|n)=n!\prod_{i=1}^N\theta_i^{y_i}/y_i!.
+\end{equation*}
+</p>
+<p>这里 $ \sum_{i=1}^N\theta_i=1,\sum_{i=1}^Ny_i=n$，于是 $ \mathbb{E}[Y_i]=n\theta_i$. 对于一个二维的列联表，如果 $ j,k$ 分别代表行指标和列指标，最常用的假设检验就是行和列是否独立，即检验</p>
+<p class='katex-block katex-error' title='ParseError: KaTeX parse error: No such environment: equation* at position 7: \begin{̲e̲q̲u̲a̲t̲i̲o̲n̲*̲}̲
+    \theta_{jk…'>\begin{equation*}
+    \theta_{jk}=\theta_{j\cdot}\theta_{\cdot k}.
+\end{equation*}
+</p>
+<p>其中 $ \theta_{j\cdot},\theta_{\cdot k}$ 表示行和列的边缘概率. 这个假设检验可以通过拟合两个线性模型</p>
+<p class='katex-block katex-error' title='ParseError: KaTeX parse error: No such environment: equation* at position 7: \begin{̲e̲q̲u̲a̲t̲i̲o̲n̲*̲}̲
+    \log\mu_{j…'>\begin{equation*}
+    \log\mu_{jk}=\log n+\log\theta_{jk}
+\end{equation*}
+</p>
+<p>以及</p>
+<p class='katex-block katex-error' title='ParseError: KaTeX parse error: No such environment: equation* at position 7: \begin{̲e̲q̲u̲a̲t̲i̲o̲n̲*̲}̲
+    \log\mu_{j…'>\begin{equation*}
+    \log\mu_{jk}=\log n+\log\theta_{j\cdot}+\log\theta_{\cdot k}
+\end{equation*}
+</p>
+<p>来进行.</p>
+<p><strong>乘积多项模型</strong></p>
+<p>如果除了总和 $ n$ 还有更多固定的边缘总和，那么比较合适的数据建模可以使用<strong>乘积多项分布</strong>进行. 假设有一个三维列联表，其有 $ J$ 行 $ K$ 列和 $ L$ 层，如果每一层的每一行的行总和是固定的，那么 $ Y_{jkl}$ 的联合概率质量为</p>
+<p class='katex-block katex-error' title='ParseError: KaTeX parse error: No such environment: equation* at position 7: \begin{̲e̲q̲u̲a̲t̲i̲o̲n̲*̲}̲
+    f(\bm{y}|y…'>\begin{equation*}
+    f(\bm{y}|y_{j\cdot l},j=1,\cdots,J,l=1,\cdots,L)=\prod_{j=1}^J\prod_{l=1}^Ly_{j\cdot l}!\prod_{k=1}^K\theta_{jkl}^{y_{jkl}}/y_{jkl}!.
+\end{equation*}
+</p>
+<p>其中 $ \sum_{k}\theta_{jkl}=1,\forall j,l$. 此时我们有 $ \mathbb{E}[Y_{jkl}]=y_{j\cdot l}\theta_{jkl}$.<br />
+如果仅每一层的总和固定，那么应该有</p>
+<p class='katex-block katex-error' title='ParseError: KaTeX parse error: No such environment: equation* at position 7: \begin{̲e̲q̲u̲a̲t̲i̲o̲n̲*̲}̲
+    f(\bm{y}|y…'>\begin{equation*}
+    f(\bm{y}|y_{\cdot\cdot l},l=1,\cdots,L)=\prod_{l=1}^Ly_{\cdot\cdot l}!\prod_{j=1}^J\prod_{k=1}^K\theta_{jkl}^{y_{jkl}}/y_{jkl}!.
+\end{equation*}
+</p>
+<p>其中 $ \sum_{j}\sum_{k}\theta_{jkl}=1,l=1,\cdots,L,\mathbb{E}[Y_{jkl}]=y_{\cdot\cdot l}\theta_{jkl}$.</p>
+<p>上面几个模型都可以用<strong>对数线性模型（log-linear model）</strong> 统一起来. 比如说多项分布模型中， $ \theta_{jk}$ 实际上可以被视为双因素方差分析中的交互项，建立的模型类似于</p>
+<p class='katex-block katex-error' title='ParseError: KaTeX parse error: No such environment: equation* at position 7: \begin{̲e̲q̲u̲a̲t̲i̲o̲n̲*̲}̲
+    \log\mathb…'>\begin{equation*}
+    \log\mathbb{E}[Y_{jk}]=\mu+\alpha_j+\beta_k+(\alpha\beta)_{jk}.
+\end{equation*}
+</p>
+<p>而在独立性假设 $ \theta_{jk}=\theta_{\cdot j}\theta_{\cdot k}$ 下上面式子的交互项就没有了. 对于一般的情况，对数线性模型必须是<strong>层级性（hierarchical）</strong> 的，这意味着在模型包含高阶交互项时，低阶的效应也必须包含在模型里，比如说包含二阶交互 $ (\alpha\beta\gamma)<em>{jkl}$，那么就必须包含一阶交互 $ (\alpha\beta)</em>{jk},(\alpha\gamma)<em>{jl},(\beta\gamma)</em>{kl}$，进一步地必须包含主效应 $ \alpha_j,\beta_k,\gamma_l$.<br />
+虽然三种模型都是用来描述列联表型数据的，但是 Birch 证明了<strong>对于任何对数线性模型，只要把设计“固定边际总和”所对应的那些参数（及其低阶项）永远保留在模型里，那么这三种分布算出来的极大似然估计（MLE）和偏差差值完全一样</strong>. 比如说有一个三维列联表，其中每一层的观测和固定，那么由于这个固定值可以表示为与其他两个维度代表的解释变量有联系的求和，因此需要把这两个解释变量都包括进模型里，包括两者的交互项. 因此，在建模的时候我们总是可以认为每个单元格就服从泊松分布，所有的标准的 GLM 方法都可以用于我们最后的建模分析，包括参数估计和统计推断.</p>
+<h4 id="评注"><a class="markdownIt-Anchor" href="#评注"></a> 评注</h4>
+<p>如果说真实观测的方差远大于期望，那么就会出现过离散化现象，这时候泊松回归不再直接适用. 可以改用负二项分布，其方差满足关系 $ \text{Var}(Y_i)=\mathbb{E}[Y_i]\phi,\phi&gt;1$，过离散化出现的原因仍然可能是观测间的不独立性.<br />
+如果说列联表里面有很多结构性零，类似于对全空间的划分，如果属于某一个部分就不能属于另外部分，导致对应观测为零，那么可行的一种解决方案是使用零膨胀模型.</p>
+<h2 id="后记"><a class="markdownIt-Anchor" href="#后记"></a> 后记</h2>
+<p>由于篇幅的限制本文只能讲述纯粹的理论部分，但实际模型的使用一定是结合数据本身的特点的，而在实际操作的时候总会遇到一些意想不到的困难，因此一定要重视案例分析，理解每一部分具体再在干什么.<br />
+广义线性模型在保险精算、银行风控、生物医药统计、因果推断等领域仍然发挥着巨大作用，因为在这些领域模型的可解释性相当重要，如果没有可解释性而只是猜测那么会带来很多不可控的风险. 不过对于纯粹追求预测精度、不需要严格可解释性的任务，GLM 确实已经不再使用了，例如处理文本、图像、语音、多模态等数据，全是深度学习 / 大模型（LLM / ViT）的天下；<br />
+常规结构化表格预测竞赛（如 Kaggle、风控反欺诈的中间特征层、销量预测、推荐系统精排）基本被 XGBoost / LightGBM / CatBoost 和深度推荐模型（DeepFM 等）全面取代. 因为 GLM 受限于线性预测子 $ \bm{x}'\bm{\beta}$，自动捕捉高阶交互和非线性的能力远不如树模型.</p>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="http://hzy2024.github.io">Eason</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="http://hzy2024.github.io/2026/12/16/%E5%B9%BF%E4%B9%89%E7%BA%BF%E6%80%A7%E6%A8%A1%E5%9E%8B/">http://hzy2024.github.io/2026/12/16/%E5%B9%BF%E4%B9%89%E7%BA%BF%E6%80%A7%E6%A8%A1%E5%9E%8B/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来源 <a href="http://hzy2024.github.io" target="_blank">Eason's page</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/%E6%95%B0%E7%90%86%E7%BB%9F%E8%AE%A1/">数理统计</a><a class="post-meta__tags" href="/tags/%E5%B9%BF%E4%B9%89%E7%BA%BF%E6%80%A7%E6%A8%A1%E5%9E%8B/">广义线性模型</a><a class="post-meta__tags" href="/tags/%E5%81%87%E8%AE%BE%E6%A3%80%E9%AA%8C/">假设检验</a><a class="post-meta__tags" href="/tags/%E9%80%BB%E8%BE%91%E5%9B%9E%E5%BD%92/">逻辑回归</a></div><div class="post-share"><div class="social-share" data-image="/img/avatar.jpg" data-sites="facebook,x,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related full-width" href="/2026/10/24/%E9%9B%86%E6%88%90%E5%AD%A6%E4%B9%A0%E2%80%94%E2%80%94%E4%B8%8A%E7%AF%87/" title="集成学习——上篇"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-right"><div class="info-1"><div class="info-item-1">下一篇</div><div class="info-item-2">集成学习——上篇</div></div><div class="info-2"><div class="info-item-1">本文内容参考了李航《机器学习方法（第 2 版）》、周志华《集成学习方法》等书目，并且参考了很多关于集成学习相关算法的原始文献如 XGBoost、LightGBM 等的内容，并且配以具体案例建模和代码，内容上较为详尽，本人认为基本涵盖了集成学习的大部分广泛应用的内容，对实际工作相当有帮助. 部分背景性知识和内容组织使用到了 AI 辅助.  集成学习（ensemble learning） 是一种机器学习范式：它针对同一个学习任务，构建多个假设（Hypotheses / 基学习器），并按照某种特定的策略将它们结合起来，以获得比任一单个假设更优越的泛化性能. 其核心思想在于构建多个基学习器（即从输入空间到输出空间的函数），并通过某种策略将它们组成一个更优的学习器使得泛化误差更小. 以数学语言讲，假设我们有输入空间 $ \mathcal{X} $ 和对应的输出空间 $ \mathcal{Y} $，我们的目标是学习一个映射 $ f:\mathcal{X}\to\mathcal{Y} $. 给定训练集 $ \mathcal{D}=\lbrace(\boldsymbol{x}_1,y_1),\c...</div></div></div></a></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="relatedPosts-list"><a class="pagination-related" href="/2026/03/15/%E4%B8%89%E5%A4%A7%E6%8A%BD%E6%A0%B7%E5%88%86%E5%B8%83%E5%9C%A8%E5%A4%9A%E5%85%83%E6%AD%A3%E6%80%81%E6%80%BB%E4%BD%93%E6%83%85%E5%BD%A2%E4%B8%8B%E7%9A%84%E6%8E%A8%E5%B9%BF/" title="三大抽样分布在多元正态总体情形下的推广"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-03-15</div><div class="info-item-2">三大抽样分布在多元正态总体情形下的推广</div></div><div class="info-2"><div class="info-item-1">本文内容参考了应用多元统计分析（高惠璇著）一书.  一维情形下的三大抽样分布，即 $ \chi^2 $ 分布、 $ t $ 分布和 $ F $ 分布已为人所熟知，但在多元场合下也有对应的非常重要的分布：Wishart 分布、Hotelling $ T^2 $ 分布以及 Wilks $ \Lambda $ 分布. 它们构成了多元正态总体参数假设检验的重要基石. 本文将一步步构建这三种分布.  各分量独立的正态随机向量的二次型 设 $ n $ 维正态随机向量 $ \boldsymbol{X}=(X_1~X_2~\cdots~X_n)'\sim N(\boldsymbol{\mu},\sigma^2\boldsymbol{I}_n) $，其中 $ \boldsymbol{\mu}=(\mu_1,\cdots,\mu_n)' $. 当 $ \boldsymbol{\mu}=\boldsymbol{0} $ 时， \begin{equation*}     \xi=\dfrac{1}{\sigma^2}\boldsymbol{X}&#039;\boldsymbol{X}=\sum_{i=1...</div></div></div></a><a class="pagination-related" href="/2026/01/28/%E9%80%86%E9%AB%98%E6%96%AF%E5%88%86%E5%B8%83%E7%9A%84%E5%88%86%E5%B8%83%E5%87%BD%E6%95%B0%E6%8E%A8%E5%AF%BC/" title="逆高斯分布的分布函数推导"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-01-28</div><div class="info-item-2">逆高斯分布的分布函数推导</div></div><div class="info-2"><div class="info-item-1">本文是从本人的知乎上搬过来的，用 AI 小修了一下. 逆高斯分布 (Inverse Gaussian Distribution) 在生存分析中具有重要地位. 本文参考了 Chhikara (1974) 关于逆高斯分布性质的文章. 鉴于网络上鲜有关于逆高斯分布函数推导过程的详细资料，故整理此文.   1. 证明思路 其实证明的思路非常简单，主要采用 换元法 以及 一元二次方程的求根公式. 虽然计算过程略显繁琐，但逻辑十分清晰.  2. 推导过程  2.1 密度函数变形 首先，逆高斯分布的密度函数为： \begin{equation*} f(t) = \sqrt{\dfrac{1}{2\pi t^3}}\exp\left[-\dfrac{\lambda}{2\mu^2}\dfrac{(t-\mu)^2}{t}\right] \end{equation*}  为了凑出 标准正态分布 $ \mathcal{N}(0,1) $ 的形式，我们需要对指数部分进行变换. 考虑如下换元，并计算其微分： \begin{equation*} v = \sqrt{\lambda}\left(\dfrac...</div></div></div></a><a class="pagination-related" href="/2026/02/25/%E5%A4%9A%E5%85%83%E6%AD%A3%E6%80%81%E5%88%86%E5%B8%83/" title="多元正态分布"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-02-25</div><div class="info-item-2">多元正态分布</div></div><div class="info-2"><div class="info-item-1">本文内容参考了 George Casella 所著的统计推断（第二版）及高惠璇应用多元统计分析有关多维随机变量的内容.  本文对多元正态分布的一些基础的结论做了一些总结. 多元正态分布是用相互独立且同 $ N(0,1) $ 分布的随机变量通过线性变换来定义的：设 $ \boldsymbol{U}=(U_1,U_2,\cdots,U_n)'$ 为随机向量，各分量间相互独立且同 $ N(0,1) $ 分布；设 $ \boldsymbol{\mu} $ 为 $ n $ 维常数向量， $ \boldsymbol{A}$ 为 $ n\times p $ 常数矩阵，则称 $ \boldsymbol{X}=\boldsymbol{AU}+\boldsymbol{\mu} $ 的分布为 $ n $ 元正态分布，或称 $ \boldsymbol{X} $ 为 $ n $ 元正态随机向量，记为 $ \boldsymbol{X}\sim N(\boldsymbol{\mu},\boldsymbol{AA}') $.  二元正态分布 一般来说较为熟知的多元正态分布是二元正态分布，其密度函数形式是 \be...</div></div></div></a><a class="pagination-related" href="/2026/03/18/%E6%97%B6%E9%97%B4%E5%BA%8F%E5%88%97%E5%88%86%E6%9E%90%E2%80%94%E2%80%94%E5%B9%B3%E7%A8%B3%E6%97%B6%E9%97%B4%E5%BA%8F%E5%88%97%E6%A8%A1%E5%9E%8B/" title="时间序列分析——平稳时间序列模型"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-03-18</div><div class="info-item-2">时间序列分析——平稳时间序列模型</div></div><div class="info-2"><div class="info-item-1">本文对一般线性过程及其截断——滑动平均过程、自回归过程及两者的结合—— ARMA 模型的模型性质及估计量的一些基本统计性质做了总结，中间涉及到随机变量二次型期望和方差的推导.   一、一般线性过程 一般线性过程$ \lbrace Y_t\rbrace  $ 可以表示成现在和过去白噪声变量的加权线性组合 \begin{equation*}     Y_t=e_t+\psi_1e_{t-1}+\psi_2e_{t-2}+\cdots\quad\left(\sum_{n=1}^{\infty}\psi_n^2&lt;\infty\right) \end{equation*}  其中 $ e_t,\cdots,e_{t-q} $ 都是白噪声, 即均值为 $ 0 $ 且独立同分布的随机变量，并假设方差均为 $ \sigma_e^2 $. 我们现在通过 $ Y_t $ 的截断 \begin{equation*}   Y_{t,m}=\sum_{i=0}^{m}\psi_{i}e_{t-i}\to Y_{t}~~(m\to\infty) \end{equation*}  来说明括号内的条件起到...</div></div></div></a><a class="pagination-related" href="/2026/02/25/%E4%B8%80%E9%81%93%E7%A8%8D%E6%98%BE%E5%A4%8D%E6%9D%82%E7%9A%84%E9%9A%8F%E6%9C%BA%E6%A0%B7%E6%9C%AC%E6%96%B9%E5%B7%AE%E6%80%A7%E8%B4%A8%E7%9A%84%E9%A2%98%E7%9B%AE/" title="一道稍显复杂的随机样本方差性质的题目"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-02-25</div><div class="info-item-2">一道稍显复杂的随机样本方差性质的题目</div></div><div class="info-2"><div class="info-item-1">设 $ X_1,\cdots,X_n $ 为一随机样本，其均值和方差分别记为 $ \overline{X} $ 和 $ S^2 $. (a) 证明： \begin{equation*}     S^2=\dfrac{1}{2n(n-1)}\sum_{i=1}^n\sum_{j=1}^n(X_i-X_j)^2; \end{equation*}  假设 $ X_i $ 的四阶矩存在且有限，记 $ \theta_1=\mathbb{E}X_i,~\theta_j=\mathbb{E}(X_i-\theta_1)^j,~j=2,3,4. $ (b) 证明 $ \text{Var}S^2=\dfrac{1}{n}\left(\theta_4-\dfrac{n-3}{n-1}\theta_2^2\right) $; (c) 用 $ \theta_1,\cdots,\theta_4 $ 表示 $ \text{Cov}(\overline{X},S^2) $，问 $ \text{Cov}(\overline{X},S^2) $ 何时得 $ 0 $ ?  解答 (a) 只要展开并验证即可. 我们有...</div></div></div></a><a class="pagination-related" href="/2026/04/29/%E6%97%B6%E9%97%B4%E5%BA%8F%E5%88%97%E5%88%86%E6%9E%90%E2%80%94%E2%80%94%E6%A8%A1%E5%9E%8B%E5%8F%82%E6%95%B0%E4%BC%B0%E8%AE%A1/" title="时间序列分析——模型参数估计"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-04-29</div><div class="info-item-2">时间序列分析——模型参数估计</div></div><div class="info-2"><div class="info-item-1">本文内容接时间序列分析——非平稳时间序列模型. 在做完模型阶数的选择后，进一步地我们可以进行模型参数的估计，从而真正完全确定模型长什么样. 我们有多种技术来进行参数估计. 我们先前已经验证了，对于 $ \text{ARMA}(p,q) $ 模型的自相关系数，样本自相关系数是其相合估计量. 模型中的系数可以通过 Yule-Walker 方程利用自相关函数反解出来. 这些关系将在后面的估计中使用到. 本文主要介绍矩估计、最小二乘估计和极大似然估计. 均从简单的模型出发推广一般形式.  矩估计  $ \text{MA}(q) $ 模型 我们首先以 $ \text{MA}(1) $ 为例说明矩估计是怎么进行的. 首先在该模型下， $ Y_t=e_t-\theta e_{t-1},\mathbb{E}(Y_t)=0 $. 我们有 ρ1=−θ1+θ2\rho_1=\dfrac{-\theta}{1+\theta^2}ρ1​=1+θ2−θ​，将其视为关于 $ \theta $ 的一元二次方程，就能解得 \begin{equation*}     \theta=\dfrac{-1\pm\sqrt...</div></div></div></a></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/img/avatar.jpg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info-name">Eason</div><div class="author-info-description">SUFE统计学大四本科生一枚~
+（已保研至FDU）
+</div><div class="site-data"><a href="/archives/"><div class="headline">文章</div><div class="length-num">24</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">48</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">7</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/hzy2024"><i class="fab fa-github"></i><span>访问我的 GitHub</span></a><div class="card-info-social-icons"><a class="social-icon" href="/img/qq.jpg" target="_blank" title="QQ"><i class="fab fa-qq" style="color: #1e3050;"></i></a><a class="social-icon" href="https://space.bilibili.com/345987732?spm_id_from=333.1007.0.0" target="_blank" title="Bilibili"><i class="fab fa-bilibili" style="color: #fb7299;"></i></a><a class="social-icon" href="https://www.zhihu.com/people/perplexity-67" target="_blank" title="知乎"><i class="fab fa-zhihu" style="color: #1772f6;"></i></a><a class="social-icon" href="mailto:2023110611@stu.sufe.edu.cn" target="_blank" title="E-mail"><i class="fas fa-envelope" style="color: #0078d7;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">佛系更新ing...</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%B9%BF%E4%B9%89%E7%BA%BF%E6%80%A7%E6%A8%A1%E5%9E%8B%E7%9A%84%E5%BC%95%E5%85%A5"><span class="toc-number">1.</span> <span class="toc-text"> 广义线性模型的引入</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%8C%87%E6%95%B0%E6%97%8F"><span class="toc-number">1.1.</span> <span class="toc-text"> 指数族</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%B9%BF%E4%B9%89%E7%BA%BF%E6%80%A7%E6%A8%A1%E5%9E%8Bglm"><span class="toc-number">1.2.</span> <span class="toc-text"> 广义线性模型（GLM）</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#glm-%E7%9A%84%E5%8F%82%E6%95%B0%E4%BC%B0%E8%AE%A1%E6%B1%82%E8%A7%A3"><span class="toc-number">2.</span> <span class="toc-text"> GLM 的参数估计求解</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%AF%B9-glm-%E8%BF%9B%E8%A1%8C%E7%BB%9F%E8%AE%A1%E6%8E%A8%E6%96%AD"><span class="toc-number">3.</span> <span class="toc-text"> 对 GLM 进行统计推断</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%B8%B8%E7%94%A8%E7%BB%9F%E8%AE%A1%E9%87%8F"><span class="toc-number">3.1.</span> <span class="toc-text"> 常用统计量</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#wald-%E7%BB%9F%E8%AE%A1%E9%87%8F"><span class="toc-number">3.1.1.</span> <span class="toc-text"> Wald 统计量</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E4%BC%BC%E7%84%B6%E6%AF%94%E7%BB%9F%E8%AE%A1%E9%87%8F%E4%B8%8E%E5%81%8F%E5%B7%AE"><span class="toc-number">3.1.2.</span> <span class="toc-text"> 似然比统计量与偏差</span></a></li></ol></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BD%BF%E7%94%A8-glm-%E8%BF%9B%E8%A1%8C%E5%AE%9E%E9%99%85%E6%95%B0%E6%8D%AE%E7%9A%84%E5%BB%BA%E6%A8%A1%E4%B8%8E%E7%BB%9F%E8%AE%A1%E6%8E%A8%E6%96%AD%E6%B5%81%E7%A8%8B"><span class="toc-number">4.</span> <span class="toc-text"> 使用 GLM 进行实际数据的建模与统计推断流程</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%BA%8C%E5%88%86%E7%B1%BB%E5%8F%98%E9%87%8F%E4%B8%8E%E9%80%BB%E8%BE%91%E5%9B%9E%E5%BD%92"><span class="toc-number">4.1.</span> <span class="toc-text"> 二分类变量与逻辑回归</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%BB%BA%E6%A8%A1%E6%80%9D%E8%B7%AF"><span class="toc-number">4.1.1.</span> <span class="toc-text"> 建模思路</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%B8%B8%E7%94%A8%E5%AE%B9%E5%BF%8D%E5%BA%A6%E5%88%86%E5%B8%83%E5%8F%8A%E5%8D%95%E4%B8%80%E5%8D%8F%E5%8F%98%E9%87%8F%E6%83%85%E5%BD%A2"><span class="toc-number">4.1.2.</span> <span class="toc-text"> 常用容忍度分布及单一协变量情形</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E9%80%BB%E8%BE%91%E5%9B%9E%E5%BD%92"><span class="toc-number">4.1.3.</span> <span class="toc-text"> 逻辑回归</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E4%B8%80%E4%BA%9B%E6%A8%A1%E5%9E%8B%E9%80%89%E6%8B%A9%E4%B8%8E%E8%AF%84%E4%BB%B7%E7%9A%84%E6%8C%87%E6%A0%87"><span class="toc-number">4.1.4.</span> <span class="toc-text"> 一些模型选择与评价的指标</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E6%AE%8B%E5%B7%AE%E5%8F%8A%E6%A8%A1%E5%9E%8B%E8%AF%8A%E6%96%AD"><span class="toc-number">4.1.5.</span> <span class="toc-text"> 残差及模型诊断</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%A4%9A%E5%88%86%E7%B1%BB%E5%8F%98%E9%87%8F%E7%9A%84%E5%90%8D%E4%B9%89%E9%80%BB%E8%BE%91%E5%9B%9E%E5%BD%92%E4%B8%8E%E6%9C%89%E5%BA%8F%E9%80%BB%E8%BE%91%E5%9B%9E%E5%BD%92"><span class="toc-number">4.2.</span> <span class="toc-text"> 多分类变量的名义逻辑回归与有序逻辑回归</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%90%8D%E4%B9%89%E9%80%BB%E8%BE%91%E5%9B%9E%E5%BD%92"><span class="toc-number">4.2.1.</span> <span class="toc-text"> 名义逻辑回归</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E6%9C%89%E5%BA%8F%E9%80%BB%E8%BE%91%E5%9B%9E%E5%BD%92"><span class="toc-number">4.2.2.</span> <span class="toc-text"> 有序逻辑回归</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%B3%8A%E6%9D%BE%E5%9B%9E%E5%BD%92%E4%B8%8E%E5%AF%B9%E6%95%B0%E7%BA%BF%E6%80%A7%E6%A8%A1%E5%9E%8B"><span class="toc-number">4.3.</span> <span class="toc-text"> 泊松回归与对数线性模型</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E6%B3%8A%E6%9D%BE%E5%9B%9E%E5%BD%92"><span class="toc-number">4.3.1.</span> <span class="toc-text"> 泊松回归</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%AF%B9%E6%95%B0%E7%BA%BF%E6%80%A7%E6%A8%A1%E5%9E%8B"><span class="toc-number">4.3.2.</span> <span class="toc-text"> 对数线性模型</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E8%AF%84%E6%B3%A8"><span class="toc-number">4.3.3.</span> <span class="toc-text"> 评注</span></a></li></ol></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%90%8E%E8%AE%B0"><span class="toc-number">5.</span> <span class="toc-text"> 后记</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/12/16/%E5%B9%BF%E4%B9%89%E7%BA%BF%E6%80%A7%E6%A8%A1%E5%9E%8B/" title="广义线性模型">广义线性模型</a><time datetime="2026-12-16T13:35:38.000Z" title="发表于 2026-12-16 21:35:38">2026-12-16</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/10/24/%E9%9B%86%E6%88%90%E5%AD%A6%E4%B9%A0%E2%80%94%E2%80%94%E4%B8%8A%E7%AF%87/" title="集成学习——上篇">集成学习——上篇</a><time datetime="2026-10-24T13:42:47.000Z" title="发表于 2026-10-24 21:42:47">2026-10-24</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/10/08/%E5%86%B3%E7%AD%96%E6%A0%91/" title="决策树">决策树</a><time datetime="2026-10-08T14:33:29.000Z" title="发表于 2026-10-08 22:33:29">2026-10-08</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/09/07/%E6%94%AF%E6%8C%81%E5%90%91%E9%87%8F%E6%9C%BA/" title="支持向量机（SVM）">支持向量机（SVM）</a><time datetime="2026-09-07T03:03:30.000Z" title="发表于 2026-09-07 11:03:30">2026-09-07</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/08/06/%E6%95%B0%E5%80%BC%E5%88%86%E6%9E%90%E2%80%94%E2%80%94%E8%A7%A3%E7%BA%BF%E6%80%A7%E6%96%B9%E7%A8%8B%E7%BB%84%E7%9A%84%E7%9B%B4%E6%8E%A5%E6%B3%95%E4%B8%8E%E8%BF%AD%E4%BB%A3%E6%B3%95/" title="数值分析——解线性方程组的直接法与迭代法">数值分析——解线性方程组的直接法与迭代法</a><time datetime="2026-08-06T02:01:31.000Z" title="发表于 2026-08-06 10:01:31">2026-08-06</time></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2025 - 2026 By Eason</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 8.1.2</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.7.0</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.7.0"></script><script src="/js/main.js?v=5.7.0"></script><div class="js-pjax"><script>(() => {
+  const changeScriptToMath = article => {
+    article.querySelectorAll('script[type^="math/tex"]').forEach(el => {
+      const display = /mode=display/.test(el.type)
+      const node = document.createElement(display ? 'div' : 'span')
+      node.textContent = display
+        ? `$$${el.textContent}$$`
+        : `$${el.textContent}$`
+      el.parentNode.replaceChild(node, el)
+    })
+  }
+
+  const loadMathjax = () => {
+    const article = document.getElementById('article-container')
+    if (!article || article.querySelector('.hbe-container')) return
+    changeScriptToMath(article)
+
+    if (!window.MathJax) {
+      window.MathJax = {
+        loader: {
+          load: [
+            // Four font extension packages (optional)
+            //- '[tex]/bbm',
+            //- '[tex]/bboldx',
+            //- '[tex]/dsfont',
+            '[tex]/mhchem',
+            'ui/lazy'
+          ],
+          paths: {
+            'mathjax-newcm': '[mathjax]/../@mathjax/mathjax-newcm-font',
+
+            //- // Four font extension packages (optional)
+            //- 'mathjax-bbm-extension': '[mathjax]/../@mathjax/mathjax-bbm-font-extension',
+            //- 'mathjax-bboldx-extension': '[mathjax]/../@mathjax/mathjax-bboldx-font-extension',
+            //- 'mathjax-dsfont-extension': '[mathjax]/../@mathjax/mathjax-dsfont-font-extension',
+            'mathjax-mhchem-extension': '[mathjax]/../@mathjax/mathjax-mhchem-font-extension'
+          }
+        },
+        output: {
+          font: 'mathjax-newcm',
+        },
+        tex: {
+          inlineMath: [['$', '$'], ['\\(', '\\)']],
+          tags: 'none',
+          packages: {
+            '[+]': [
+              'mhchem'
+            ]
+          }
+        },
+        chtml: {
+          scale: 1.1
+        },
+        options: {
+          lazyMargin: '200px',
+          enableMenu: true,
+          menuOptions: {
+            settings: {
+              enrich: false  // Turn off Braille and voice narration text automatic generation
+            }
+          },
+        }
+      }
+
+      const script = document.createElement('script')
+      script.src = 'https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-mml-chtml.min.js'
+      script.id = 'MathJax-script'
+      script.async = true
+      document.head.appendChild(script)
+    } else {
+      MathJax.typesetClear()
+      MathJax.typesetPromise([ article ])
+    }
+  }
+
+  btf.addGlobalFn('encrypt', loadMathjax, 'mathjax')
+  window.pjax ? loadMathjax() : window.addEventListener('load', loadMathjax)
+})()</script></div><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script></div></body></html>
